@@ -1,5 +1,4 @@
-@use "./design-system/colors";
-@use "./design-system/pixel-frame" as frame;
+@use "./design-system" as ds;
 
 .chat-composer {
   display: flex;
@@ -8,12 +7,17 @@
   padding: 12px 20px;
   min-width: 370px;
   text-decoration: none;
-  border: 1px solid colors.$black;
+  border: 1px solid ds.$black;
 
-  @include frame.pixel-frame;
+  @include ds.pixel-frame;
 
   &:focus-within::before {
-    inset: 2 * frame.$frame-width;
+    inset: 2 * ds.$frame-width;
+  }
+
+  &__input,
+  &__send {
+    font: inherit;
   }
 
   &__input {
@@ -24,7 +28,7 @@
     outline: none;
     resize: none;
     min-width: 320px;
-    background: colors.$white;
+    background: ds.$white;
 
     field-sizing: content;
     flex: 1;
@@ -41,8 +45,8 @@
     border: none;
     border-radius: 50%;
     margin-left: 10px;
-    background-color: colors.$black;
-    color: colors.$white;
+    background-color: ds.$black;
+    color: ds.$white;
     cursor: pointer;
   }
 }
