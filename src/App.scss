@@ -18,7 +18,10 @@ main {
   position: relative;
   max-width: 100%;
 
-  > .angel {
+  &__angels {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
     position: absolute;
     bottom: 100%;
     left: 50%;
