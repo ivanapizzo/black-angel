@@ -10,7 +10,7 @@
     animation: angel-arrive 1.6s steps(4);
 
     .angel__wing {
-      animation: angel-flap 320ms steps(3) 5;
+      animation: angel-flap 400ms steps(4) 4;
     }
   }
 
@@ -23,7 +23,7 @@
     animation: angel-hover 800ms steps(4) infinite alternate;
 
     .angel__wing {
-      animation: angel-flap 320ms steps(3) infinite;
+      animation: angel-flap 560ms steps(4) infinite;
     }
   }
 }
@@ -44,14 +44,14 @@
 
 @keyframes angel-flap {
   0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(24deg); }
-  75% { transform: rotate(-32deg); }
+  25% { transform: rotate(10deg); }
+  75% { transform: rotate(-12deg); }
 }
 
 @keyframes angel-stretch {
   0%, 90%, 100% { transform: rotate(0); }
-  93%, 98% { transform: rotate(18deg); }
-  96% { transform: rotate(-12deg); }
+  93%, 98% { transform: rotate(7deg); }
+  96% { transform: rotate(-5deg); }
 }
 
 @keyframes angel-hover {
