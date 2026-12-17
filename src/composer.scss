@@ -1,0 +1,79 @@
+.chat-composer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  min-width: 370px;
+  text-decoration: none;
+  border: none;
+  background-color: #fff;
+  border: 1px solid black;
+
+  &:focus-within {
+    border-color: #800020;
+  }
+
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    8px calc(100% - 4px),
+    4px calc(100% - 4px),
+    4px calc(100% - 8px),
+    0 calc(100% - 8px),
+    0 8px,
+    4px 8px,
+    4px 4px,
+    8px 4px
+  );
+  position: relative;
+  isolation: isolate;
+  background-color: black;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background-color: white;
+    clip-path: inherit;
+    z-index: -1;
+  }
+  &__input {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    resize: none;
+    min-width: 320px;
+    background: white;
+
+    field-sizing: content;
+    flex: 1;
+    min-width: 0;
+    max-height: 120px;
+    resize: none;
+    overflow-y: auto;
+  }
+
+  &__send {
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    margin-left: 10px;
+    background-color: #111;
+    color: #fff;
+    cursor: pointer;
+  }
+}

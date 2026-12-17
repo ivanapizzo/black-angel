@@ -1,7 +1,12 @@
+import Composer from "./composer";
+import "./App.scss";
+
 function App() {
   return (
     <main>
-      <h1>Black Angel</h1>
+      <div className="chat-composer">
+        <Composer />
+      </div>
     </main>
   );
 }
