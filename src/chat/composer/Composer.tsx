@@ -1,4 +1,5 @@
 import "./Composer.scss";
+import Button from "../../design-system/button/Button";
 import { useState, useEffect } from "react";
 
 type PlanetKey =
@@ -43,13 +44,9 @@ export default function Composer() {
         rows={2}
       ></textarea>
 
-      <button
-        className="chat-composer__send"
-        type="button"
-        aria-label="Enviar mensaje"
-      >
+      <Button className="chat-composer__send" aria-label="Enviar mensaje">
         ↑
-      </button>
+      </Button>
     </div>
   );
 }

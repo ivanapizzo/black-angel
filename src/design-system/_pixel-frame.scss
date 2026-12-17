@@ -3,7 +3,7 @@
 $pixel-size: 4px;
 $frame-width: 2px;
 
-@mixin pixel-frame {
+@mixin pixel-shape {
   $step: $pixel-size;
   $corner: 2 * $step;
 
@@ -29,6 +29,11 @@ $frame-width: 2px;
     $step $step,
     $corner $step
   );
+}
+
+@mixin pixel-frame {
+  @include pixel-shape;
+
   position: relative;
   isolation: isolate;
   background-color: colors.$black;
