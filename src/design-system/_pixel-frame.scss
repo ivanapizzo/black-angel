@@ -1,10 +1,10 @@
 @use "./colors";
 
 $pixel-size: 6px;
+$pixel-size-small: 3px;
 $frame-width: 2px;
 
-@mixin pixel-shape {
-  $step: $pixel-size;
+@mixin pixel-shape($step: $pixel-size) {
   $corner: 2 * $step;
 
   clip-path: polygon(

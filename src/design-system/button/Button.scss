@@ -1,7 +1,7 @@
 @use ".." as ds;
 
 .button {
-  @include ds.pixel-shape;
+  @include ds.pixel-shape(ds.$pixel-size-small);
 
   place-items: center;
   border: none;

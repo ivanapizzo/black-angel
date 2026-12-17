@@ -16,7 +16,7 @@
     overflow-wrap: anywhere;
 
     &--user {
-      @include ds.pixel-shape;
+      @include ds.pixel-shape(ds.$pixel-size-small);
       margin-left: auto;
       box-sizing: border-box;
       padding: 8px 12px;
