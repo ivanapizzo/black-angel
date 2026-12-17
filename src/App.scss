@@ -18,15 +18,12 @@ main {
   position: relative;
   max-width: 100%;
 
-  &__angels {
-    display: flex;
-    align-items: flex-end;
-    gap: 16px;
+  > .angel {
     position: absolute;
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    color: ds.$black;
+    color-scheme: light;
     pointer-events: none;
   }
 }
