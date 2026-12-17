@@ -31,7 +31,7 @@ $frame-width: 2px;
   );
 }
 
-@mixin pixel-frame {
+@mixin pixel-frame($width: $frame-width) {
   @include pixel-shape;
 
   position: relative;
@@ -41,7 +41,7 @@ $frame-width: 2px;
   &::before {
     content: "";
     position: absolute;
-    inset: $frame-width;
+    inset: $width;
     background-color: colors.$white;
     clip-path: inherit;
     z-index: -1;

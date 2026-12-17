@@ -2,7 +2,7 @@
 
 .chat {
   position: relative;
-  width: min(100%, 400px);
+  width: min(100%, 416px);
   min-width: 0;
 
   > .angel {
@@ -15,7 +15,7 @@
   }
 
   &__frame {
-    @include ds.pixel-frame;
-    padding: 12px clamp(10px, 4vw, 20px);
+    @include ds.pixel-frame(3px);
+    padding: 20px clamp(16px, 6vw, 28px);
   }
 }
