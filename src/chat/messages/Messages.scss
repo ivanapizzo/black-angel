@@ -29,14 +29,8 @@
       margin-left: auto;
       box-sizing: border-box;
       padding: 8px 12px;
-      @include ds.pixel-shape(ds.$pixel-size-small);
-      color: ds.$white;
-      background: ds.$black;
-
-      @media (min-width: 768px) {
-        @include ds.pixel-frame(1.5px, $step: ds.$pixel-size-small);
-        color: ds.$black;
-      }
+      @include ds.pixel-frame(1.5px, $step: ds.$pixel-size-small);
+      color: ds.$black;
     }
   }
 
