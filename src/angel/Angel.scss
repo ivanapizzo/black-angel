@@ -1,0 +1,75 @@
+.angel {
+  overflow: visible;
+  transition: translate 240ms steps(6);
+
+  &__wing {
+    transform-origin: 25% 60%;
+  }
+
+  &--entering {
+    animation: angel-arrive 1.4s steps(8);
+
+    .angel__wing {
+      animation: angel-land 1.4s steps(4);
+    }
+  }
+
+  &--idle .angel__wing {
+    animation: angel-stretch 7s steps(3) infinite;
+  }
+
+  &--thinking {
+    translate: 0 -12px;
+    animation: angel-hover 800ms steps(4) infinite alternate;
+
+    .angel__wing {
+      animation: angel-flap 560ms steps(4) infinite;
+    }
+  }
+}
+
+@keyframes angel-arrive {
+  0% { transform: translateY(-40px); opacity: 0; }
+  25% { transform: translateY(-28px); opacity: 1; }
+  65% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes angel-land {
+  0%, 100% { transform: rotate(0); }
+  40% { transform: rotate(7deg); }
+  75% { transform: rotate(-4deg); }
+}
+
+@keyframes angel-flap {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(10deg); }
+  75% { transform: rotate(-12deg); }
+}
+
+@keyframes angel-stretch {
+  0%, 90%, 100% { transform: rotate(0); }
+  93%, 98% { transform: rotate(7deg); }
+  96% { transform: rotate(-5deg); }
+}
+
+@keyframes angel-hover {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .angel {
+    transition: none;
+    translate: none;
+
+    &--entering {
+      animation: angel-arrive 1ms;
+    }
+
+    &--thinking,
+    .angel__wing {
+      animation: none;
+    }
+  }
+}
