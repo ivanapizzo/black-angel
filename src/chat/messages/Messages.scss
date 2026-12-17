@@ -5,8 +5,18 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 4px 6px;
-  line-height: 1.45;
+  line-height: 1.5;
   scrollbar-width: thin;
+
+  &__wrapper--user {
+    filter: drop-shadow(2px 2px 0 ds.$black);
+
+    // box-shadow:
+    //   0 -2px #000,
+    //   0 2px #000,
+    //   -2px 0 #000,
+    //   2px 0 #000;
+  }
 
   &__item {
     width: fit-content;
@@ -24,14 +34,14 @@
       background: ds.$black;
 
       @media (min-width: 768px) {
-        @include ds.pixel-frame(0.5px, $step: ds.$pixel-size-small);
+        @include ds.pixel-frame(1.5px, $step: ds.$pixel-size-small);
         color: ds.$black;
       }
     }
   }
 
   > * + * {
-    margin-top: 16px;
+    margin-top: 24px;
   }
 
   &__pending {

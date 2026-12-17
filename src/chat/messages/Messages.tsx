@@ -20,11 +20,20 @@ export default function Messages({ messages, waiting }: MessagesProps) {
   }, [messages]);
 
   return (
-    <div className="messages" role="log" aria-label="Conversación" ref={log} tabIndex={0}>
+    <div
+      className="messages"
+      role="log"
+      aria-label="Conversación"
+      ref={log}
+      tabIndex={0}
+    >
       {messages.map(({ author, text }, index) => (
-        <p key={index} className={`messages__item messages__item--${author}`}>
-          {text}
-        </p>
+        <div
+          key={index}
+          className={`messages__wrapper messages__wrapper--${author}`}
+        >
+          <p className={`messages__item messages__item--${author}`}>{text}</p>
+        </div>
       ))}
       {waiting && <p className="messages__pending">Pensando…</p>}
     </div>
