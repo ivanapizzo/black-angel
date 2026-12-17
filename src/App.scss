@@ -1,5 +1,8 @@
+@use "./design-system" as ds;
+
 body {
   margin: 0;
+  font-family: ds.$font-body;
 }
 
 main {
@@ -8,6 +11,4 @@ main {
   align-items: center;
   min-height: 100dvh;
   box-sizing: border-box;
-}
-.chat-composer {
 }

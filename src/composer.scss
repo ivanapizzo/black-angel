@@ -1,52 +1,25 @@
+@use "./design-system" as ds;
+
 .chat-composer {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 12px 20px;
-  min-width: 370px;
+  min-width: 180px;
   text-decoration: none;
-  border: none;
-  background-color: #fff;
-  border: 1px solid black;
+  border: 0.8px solid ds.$black;
 
-  &:focus-within {
-    border-color: #800020;
+  @include ds.pixel-frame;
+
+  &:focus-within::before {
+    inset: 1.5 * ds.$frame-width;
   }
 
-  clip-path: polygon(
-    8px 0,
-    calc(100% - 8px) 0,
-    calc(100% - 8px) 4px,
-    calc(100% - 4px) 4px,
-    calc(100% - 4px) 8px,
-    100% 8px,
-    100% calc(100% - 8px),
-    calc(100% - 4px) calc(100% - 8px),
-    calc(100% - 4px) calc(100% - 4px),
-    calc(100% - 8px) calc(100% - 4px),
-    calc(100% - 8px) 100%,
-    8px 100%,
-    8px calc(100% - 4px),
-    4px calc(100% - 4px),
-    4px calc(100% - 8px),
-    0 calc(100% - 8px),
-    0 8px,
-    4px 8px,
-    4px 4px,
-    8px 4px
-  );
-  position: relative;
-  isolation: isolate;
-  background-color: black;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 2px;
-    background-color: white;
-    clip-path: inherit;
-    z-index: -1;
+  &__input,
+  &__send {
+    font: inherit;
   }
+
   &__input {
     display: flex;
     align-items: center;
@@ -54,8 +27,8 @@
     border: none;
     outline: none;
     resize: none;
-    min-width: 320px;
-    background: white;
+    min-width: 180px;
+    background: ds.$white;
 
     field-sizing: content;
     flex: 1;
@@ -72,8 +45,8 @@
     border: none;
     border-radius: 50%;
     margin-left: 10px;
-    background-color: #111;
-    color: #fff;
+    background-color: ds.$black;
+    color: ds.$white;
     cursor: pointer;
   }
 }
