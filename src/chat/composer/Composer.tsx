@@ -1,4 +1,4 @@
-import "./composer.scss";
+import "./Composer.scss";
 import { useState, useEffect } from "react";
 
 type PlanetKey =

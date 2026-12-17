@@ -1,4 +1,4 @@
-import Composer from "./composer";
+import Composer from "./chat/composer/Composer";
 import "./App.scss";
 
 function App() {
