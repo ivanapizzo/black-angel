@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      svg { fill: white; }
+    }
+  </style>
+  <path fill-rule="evenodd" d="M5 1H11V2H12V3H11V4H5V3H4V2H5ZM5 2V3H11V2Z" />
+  <path d="M6 5H10V6H11V7H12V12H11V13H10V14H6V13H5V12H4V7H5V6H6Z" />
+  <path d="M0 6H3V7H4V8H3V7H1V9H2V11H3V12H5V13H2V12H1V10H0Z" />
+  <path d="M16 6H13V7H12V8H13V7H15V9H14V11H13V12H11V13H14V12H15V10H16Z" />
+</svg>
