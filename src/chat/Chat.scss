@@ -1,10 +1,10 @@
 @use "../design-system" as ds;
 
 .chat {
-  --angel-height: 73px;
+  --angel-height: 60px;
   --chat-limit: clamp(260px, 100dvh - 192px, 520px);
 
-  width: min(100%, 360px);
+  width: min(100%, 384px);
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -24,7 +24,7 @@
   }
 
   > .angel {
-    width: 88px;
+    width: 72px;
     height: var(--angel-height);
     flex: none;
     color: ds.$black;
