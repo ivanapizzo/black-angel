@@ -27,11 +27,8 @@
   }
 
   &--sleeping {
-    transform-origin: 50% 100%;
-    transform: rotate(-6deg) scaleY(0.9);
-
     .angel__wing {
-      transform: rotate(-22deg);
+      transform: translateY(12px) rotate(-40deg);
     }
 
     .angel__sleep {
