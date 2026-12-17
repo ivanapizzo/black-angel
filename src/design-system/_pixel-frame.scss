@@ -1,0 +1,42 @@
+$pixel-size: 4px;
+$frame-width: 2px;
+
+@mixin pixel-frame {
+  $step: $pixel-size;
+  $corner: 2 * $step;
+
+  clip-path: polygon(
+    $corner 0,
+    calc(100% - $corner) 0,
+    calc(100% - $corner) $step,
+    calc(100% - $step) $step,
+    calc(100% - $step) $corner,
+    100% $corner,
+    100% calc(100% - $corner),
+    calc(100% - $step) calc(100% - $corner),
+    calc(100% - $step) calc(100% - $step),
+    calc(100% - $corner) calc(100% - $step),
+    calc(100% - $corner) 100%,
+    $corner 100%,
+    $corner calc(100% - $step),
+    $step calc(100% - $step),
+    $step calc(100% - $corner),
+    0 calc(100% - $corner),
+    0 $corner,
+    $step $corner,
+    $step $step,
+    $corner $step
+  );
+  position: relative;
+  isolation: isolate;
+  background-color: black;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: $frame-width;
+    background-color: white;
+    clip-path: inherit;
+    z-index: -1;
+  }
+}
