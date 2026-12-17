@@ -5,14 +5,14 @@
   align-items: center;
   justify-content: center;
   padding: 12px 20px;
-  min-width: 370px;
+  min-width: 180px;
   text-decoration: none;
-  border: 1px solid ds.$black;
+  border: 0.8px solid ds.$black;
 
   @include ds.pixel-frame;
 
   &:focus-within::before {
-    inset: 2 * ds.$frame-width;
+    inset: 1.5 * ds.$frame-width;
   }
 
   &__input,
@@ -27,7 +27,7 @@
     border: none;
     outline: none;
     resize: none;
-    min-width: 320px;
+    min-width: 180px;
     background: ds.$white;
 
     field-sizing: content;
