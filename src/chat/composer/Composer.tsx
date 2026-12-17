@@ -1,6 +1,6 @@
 import "./Composer.scss";
 import Button from "../../design-system/button/Button";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 type PlanetKey =
   | "moon"
@@ -24,7 +24,14 @@ const planetsPlaceholder: Record<PlanetKey, string> = {
 const placeholders = Object.values(planetsPlaceholder);
 const PLACEHOLDER_INTERVAL_MS = 60_000;
 
-export default function Composer() {
+type ComposerProps = {
+  onSend: (text: string) => void;
+  waiting: boolean;
+};
+
+export default function Composer({ onSend, waiting }: ComposerProps) {
+  const [draft, setDraft] = useState("");
+  const input = useRef<HTMLTextAreaElement>(null);
   const [index, setIndex] = useState<number>(0);
 
   useEffect(() => {
@@ -36,17 +43,40 @@ export default function Composer() {
   }, []);
 
   return (
-    <div className="chat-composer">
+    <form
+      className="chat-composer"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const text = draft.trim();
+        if (!text || waiting) return;
+
+        onSend(text);
+        setDraft("");
+        input.current?.focus();
+      }}
+    >
       <textarea
+        ref={input}
         className="chat-composer__input"
         placeholder={placeholders[index]}
         aria-label="Mensaje"
         rows={2}
-      ></textarea>
-
-      <Button className="chat-composer__send" aria-label="Enviar mensaje">
+        value={draft}
+        onChange={(event) => setDraft(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          if (!event.repeat) event.currentTarget.form?.requestSubmit();
+        }}
+      />
+      <Button
+        className="chat-composer__send"
+        type="submit"
+        aria-label="Enviar mensaje"
+        disabled={waiting || !draft.trim()}
+      >
         ↑
       </Button>
-    </div>
+    </form>
   );
 }

@@ -1,0 +1,45 @@
+@use "../../design-system" as ds;
+
+.messages {
+  height: clamp(100px, 100dvh - 360px, 320px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 6px;
+  margin-bottom: 12px;
+  line-height: 1.45;
+  scrollbar-width: thin;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: open-chat 320ms ease-out;
+  }
+
+  &__item {
+    width: fit-content;
+    max-width: 85%;
+    box-sizing: border-box;
+    margin: 8px 0 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    &--user {
+      @include ds.pixel-shape;
+      margin-left: auto;
+      background: ds.$black;
+      color: ds.$white;
+      padding: 10px 14px;
+    }
+  }
+
+  &__author,
+  &__pending {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+}
+
+@keyframes open-chat {
+  from { max-height: 0; opacity: 0; }
+  to { max-height: 320px; opacity: 1; }
+}

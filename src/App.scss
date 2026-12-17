@@ -10,20 +10,6 @@ main {
   justify-content: center;
   align-items: center;
   min-height: 100dvh;
-  padding-block: 64px;
+  padding: 80px 12px;
   box-sizing: border-box;
-}
-
-.chat-stage {
-  position: relative;
-  max-width: 100%;
-
-  > .angel {
-    position: absolute;
-    bottom: 100%;
-    inset-inline: 0;
-    margin-inline: auto;
-    color: ds.$black;
-    pointer-events: none;
-  }
 }
