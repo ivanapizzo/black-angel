@@ -1,7 +1,7 @@
 @use "../../design-system" as ds;
 
 .chat-composer {
-  @include ds.pixel-frame;
+  @include ds.pixel-frame($diagonal: true);
   display: flex;
   align-items: center;
   padding: 12px clamp(10px, 4vw, 20px);

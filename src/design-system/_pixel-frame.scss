@@ -4,26 +4,32 @@ $pixel-size: 6px;
 $pixel-size-small: 3px;
 $frame-width: 2px;
 
-@mixin pixel-shape($step: $pixel-size) {
+@mixin pixel-shape($step: $pixel-size, $diagonal: false) {
   $corner: 2 * $step;
+  // Only the top-left and bottom-right corners stay stepped in diagonal mode.
+  $other-step: $step;
+  @if $diagonal {
+    $other-step: 0px;
+  }
+  $other-corner: 2 * $other-step;
 
   clip-path: polygon(
     $corner 0,
-    calc(100% - $corner) 0,
-    calc(100% - $corner) $step,
-    calc(100% - $step) $step,
-    calc(100% - $step) $corner,
-    100% $corner,
+    calc(100% - $other-corner) 0,
+    calc(100% - $other-corner) $other-step,
+    calc(100% - $other-step) $other-step,
+    calc(100% - $other-step) $other-corner,
+    100% $other-corner,
     100% calc(100% - $corner),
     calc(100% - $step) calc(100% - $corner),
     calc(100% - $step) calc(100% - $step),
     calc(100% - $corner) calc(100% - $step),
     calc(100% - $corner) 100%,
-    $corner 100%,
-    $corner calc(100% - $step),
-    $step calc(100% - $step),
-    $step calc(100% - $corner),
-    0 calc(100% - $corner),
+    $other-corner 100%,
+    $other-corner calc(100% - $other-step),
+    $other-step calc(100% - $other-step),
+    $other-step calc(100% - $other-corner),
+    0 calc(100% - $other-corner),
     0 $corner,
     $step $corner,
     $step $step,
@@ -31,8 +37,8 @@ $frame-width: 2px;
   );
 }
 
-@mixin pixel-frame($width: $frame-width) {
-  @include pixel-shape;
+@mixin pixel-frame($width: $frame-width, $diagonal: false) {
+  @include pixel-shape($diagonal: $diagonal);
 
   position: relative;
   isolation: isolate;
