@@ -1,3 +1,5 @@
+@use "./colors";
+
 $pixel-size: 4px;
 $frame-width: 2px;
 
@@ -29,13 +31,13 @@ $frame-width: 2px;
   );
   position: relative;
   isolation: isolate;
-  background-color: black;
+  background-color: colors.$black;
 
   &::before {
     content: "";
     position: absolute;
     inset: $frame-width;
-    background-color: white;
+    background-color: colors.$white;
     clip-path: inherit;
     z-index: -1;
   }
