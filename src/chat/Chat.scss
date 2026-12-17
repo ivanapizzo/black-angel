@@ -30,9 +30,10 @@
     max-height: var(--chat-limit);
     gap: 16px;
     padding: 20px clamp(16px, 6vw, 22px);
+  }
 
-    > .chat-composer {
-      flex: none;
-    }
+  &__composer {
+    flex: none;
+    filter: drop-shadow(3px 3px 0 ds.$black);
   }
 }

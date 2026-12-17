@@ -37,8 +37,8 @@ $frame-width: 2px;
   );
 }
 
-@mixin pixel-frame($width: $frame-width, $diagonal: false) {
-  @include pixel-shape($diagonal: $diagonal);
+@mixin pixel-frame($width: $frame-width, $diagonal: false, $step: $pixel-size) {
+  @include pixel-shape($step, $diagonal);
 
   position: relative;
   isolation: isolate;

@@ -51,7 +51,9 @@ export default function Chat() {
       />
       <div className="chat__frame">
         {messages.length > 0 && <Messages messages={messages} waiting={waiting} />}
-        <Composer onSend={send} waiting={waiting} />
+        <div className="chat__composer">
+          <Composer onSend={send} waiting={waiting} />
+        </div>
       </div>
     </section>
   );
