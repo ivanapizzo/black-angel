@@ -1,21 +1,15 @@
 .messages {
-  height: clamp(100px, 100dvh - 360px, 390px);
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 4px 6px;
-  margin-bottom: 12px;
   line-height: 1.45;
   scrollbar-width: thin;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: open-chat 320ms ease-out;
-  }
 
   &__item {
     width: fit-content;
     max-width: 85%;
-    box-sizing: border-box;
-    margin: 8px 0 20px;
+    margin: 0;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 
@@ -25,22 +19,15 @@
     }
   }
 
+  > * + * {
+    margin-top: 20px;
+  }
+
   &__author,
   &__pending {
     display: block;
     font-size: 0.75rem;
     font-weight: 600;
-    margin: 0 0 4px;
-  }
-}
-
-@keyframes open-chat {
-  from {
-    max-height: 0;
-    opacity: 0;
-  }
-  to {
-    max-height: 320px;
-    opacity: 1;
+    margin-bottom: 4px;
   }
 }

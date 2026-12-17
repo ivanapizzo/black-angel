@@ -33,7 +33,10 @@ export default function Chat() {
   }, [waiting]);
 
   return (
-    <section className="chat" aria-label="Black Angel">
+    <section
+      className={messages.length ? "chat chat--open" : "chat"}
+      aria-label="Black Angel"
+    >
       <Angel
         status={previewThinking ? "thinking" : status}
         onLanded={() => setStatus("idle")}
