@@ -34,6 +34,10 @@
 
   &__composer {
     flex: none;
+  }
+
+  &__panel,
+  &__composer {
     filter: drop-shadow(3px 3px 0 ds.$black);
   }
 }

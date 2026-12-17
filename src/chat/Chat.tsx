@@ -49,10 +49,12 @@ export default function Chat() {
         perch={perch}
         onLanded={() => setStatus("idle")}
       />
-      <div className="chat__frame">
-        {messages.length > 0 && <Messages messages={messages} waiting={waiting} />}
-        <div className="chat__composer">
-          <Composer onSend={send} waiting={waiting} />
+      <div className="chat__panel">
+        <div className="chat__frame">
+          {messages.length > 0 && <Messages messages={messages} waiting={waiting} />}
+          <div className="chat__composer">
+            <Composer onSend={send} waiting={waiting} />
+          </div>
         </div>
       </div>
     </section>
