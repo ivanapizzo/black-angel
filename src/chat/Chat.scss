@@ -10,8 +10,11 @@
   > .angel {
     position: absolute;
     bottom: 100%;
-    inset-inline: 0;
-    margin-inline: auto;
+    left: 50%;
+    margin-left: -36px;
+
+    &[data-perch="left"] { left: 20%; }
+    &[data-perch="right"] { left: 80%; }
     width: 72px;
     height: 60px;
     color: ds.$black;

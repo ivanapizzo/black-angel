@@ -23,7 +23,8 @@ it("opens the log on Enter and preserves a new draft while waiting", () => {
   fireEvent.keyDown(input, { key: "Enter" });
   expect(screen.getByRole("button")).toBeDisabled();
   act(() => vi.advanceTimersByTime(1500));
-  expect(screen.getByRole("log")).toHaveTextContent("Black Angel");
+  expect(screen.getByRole("log")).toHaveTextContent("¿Querés contarme un poco más sobre eso?");
+  expect(screen.getByRole("log")).not.toHaveTextContent(/Vos|Black Angel/);
   expect(screen.getByRole("log")).not.toHaveTextContent("Segunda pregunta");
   expect(screen.getByRole("img")).toHaveClass("angel--idle");
   expect(input).toHaveValue("Segunda pregunta");

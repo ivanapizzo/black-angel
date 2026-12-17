@@ -1,3 +1,5 @@
+@use "../../design-system" as ds;
+
 .messages {
   min-height: 0;
   overflow-y: auto;
@@ -14,19 +16,22 @@
     overflow-wrap: anywhere;
 
     &--user {
+      @include ds.pixel-shape;
       margin-left: auto;
-      text-align: right;
+      box-sizing: border-box;
+      padding: 8px 12px;
+      color: ds.$white;
+      background: ds.$black;
     }
   }
 
   > * + * {
-    margin-top: 20px;
+    margin-top: 16px;
   }
 
-  &__author,
   &__pending {
     display: block;
-    font-size: 0.75rem;
+    font-size: ds.$font-size-label;
     font-weight: 600;
     margin-bottom: 4px;
   }

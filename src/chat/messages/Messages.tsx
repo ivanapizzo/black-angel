@@ -23,7 +23,6 @@ export default function Messages({ messages, waiting }: MessagesProps) {
     <div className="messages" role="log" aria-label="Conversación" ref={log} tabIndex={0}>
       {messages.map(({ author, text }, index) => (
         <p key={index} className={`messages__item messages__item--${author}`}>
-          <span className="messages__author">{author === "user" ? "Vos" : "Black Angel"}</span>
           {text}
         </p>
       ))}

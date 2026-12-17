@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Angel, { type AngelStatus } from "../angel/Angel";
+import { useAngelActivity } from "../angel/useAngelActivity";
 import Composer from "./composer/Composer";
 import Messages, { type Message } from "./messages/Messages";
 import "./Chat.scss";
@@ -11,6 +12,8 @@ export default function Chat() {
   const previewThinking =
     import.meta.env.DEV &&
     new URLSearchParams(window.location.search).get("angel") === "thinking";
+
+  const { pose, perch, wake } = useAngelActivity(previewThinking ? "thinking" : status);
 
   function send(text: string) {
     setMessages((previous) => [...previous, { author: "user", text }]);
@@ -33,9 +36,17 @@ export default function Chat() {
   }, [waiting]);
 
   return (
-    <section className="chat" aria-label="Black Angel">
+    <section
+      className="chat"
+      aria-label="Black Angel"
+      onFocus={wake}
+      onPointerDown={wake}
+      onKeyDown={wake}
+      onInput={wake}
+    >
       <Angel
-        status={previewThinking ? "thinking" : status}
+        status={pose}
+        perch={perch}
         onLanded={() => setStatus("idle")}
       />
       <div className="chat__frame">

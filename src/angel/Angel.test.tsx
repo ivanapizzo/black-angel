@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { expect, it } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { expect, it, vi } from "vitest";
 import App from "../App";
 import Angel from "./Angel";
 
@@ -26,4 +26,35 @@ it("returns to rest after thinking without replaying the entrance", () => {
   rerender(<Angel status="idle" />);
   expect(angel).toHaveClass("angel--idle");
   expect(angel).toHaveAccessibleName("Ángel de Black Angel");
+});
+
+it("changes perches, sleeps in place and wakes on focus or typing", () => {
+  vi.useFakeTimers();
+  try {
+    render(<App />);
+    const angel = screen.getByRole("img");
+    const input = screen.getByRole("textbox");
+    finishAnimation(angel);
+    const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+    advance(120_000);
+    expect(angel).toHaveAttribute("data-perch", "right");
+    expect(angel).toHaveClass("angel--flying");
+    advance(1600);
+    expect(angel).toHaveClass("angel--idle");
+    advance(118_400);
+    expect(angel).toHaveAttribute("data-perch", "left");
+    advance(60_000);
+    expect(angel).toHaveAccessibleName("Ángel dormido");
+    advance(120_000);
+    expect(angel).toHaveAttribute("data-perch", "left");
+    fireEvent.focus(input);
+    expect(angel).toHaveClass("angel--idle");
+    advance(300_000);
+    expect(angel).toHaveClass("angel--sleeping");
+    fireEvent.input(input, { target: { value: "Hola" } });
+    expect(angel).toHaveClass("angel--idle");
+  } finally {
+    vi.useRealTimers();
+  }
 });
