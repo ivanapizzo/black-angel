@@ -7,10 +7,10 @@
   }
 
   &--entering {
-    animation: angel-arrive 800ms steps(6);
+    animation: angel-arrive 1.4s steps(8);
 
     .angel__wing {
-      animation: angel-land 800ms steps(4);
+      animation: angel-land 1.4s steps(4);
     }
   }
 
@@ -29,8 +29,9 @@
 }
 
 @keyframes angel-arrive {
-  0% { transform: translateY(-12px); opacity: 0; }
-  40% { transform: translateY(-6px); opacity: 1; }
+  0% { transform: translateY(-40px); opacity: 0; }
+  25% { transform: translateY(-28px); opacity: 1; }
+  65% { transform: translateY(-8px); }
   100% { transform: translateY(0); }
 }
 
