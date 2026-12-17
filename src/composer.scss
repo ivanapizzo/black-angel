@@ -1,3 +1,5 @@
+@use "./design-system/pixel-frame" as frame;
+
 .chat-composer {
   display: flex;
   align-items: center;
@@ -13,40 +15,8 @@
     border-color: #800020;
   }
 
-  clip-path: polygon(
-    8px 0,
-    calc(100% - 8px) 0,
-    calc(100% - 8px) 4px,
-    calc(100% - 4px) 4px,
-    calc(100% - 4px) 8px,
-    100% 8px,
-    100% calc(100% - 8px),
-    calc(100% - 4px) calc(100% - 8px),
-    calc(100% - 4px) calc(100% - 4px),
-    calc(100% - 8px) calc(100% - 4px),
-    calc(100% - 8px) 100%,
-    8px 100%,
-    8px calc(100% - 4px),
-    4px calc(100% - 4px),
-    4px calc(100% - 8px),
-    0 calc(100% - 8px),
-    0 8px,
-    4px 8px,
-    4px 4px,
-    8px 4px
-  );
-  position: relative;
-  isolation: isolate;
-  background-color: black;
+  @include frame.pixel-frame;
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 2px;
-    background-color: white;
-    clip-path: inherit;
-    z-index: -1;
-  }
   &__input {
     display: flex;
     align-items: center;
