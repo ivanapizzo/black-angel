@@ -2,7 +2,7 @@ import { ascendant, ascendantBySign } from "./ascendant";
 import { houses } from "./houses";
 import { planets } from "./planets";
 import { signs } from "./signs";
-import { getTopicPlacements, getTopicSigns, topics, type TopicId } from "./topics";
+import { getPlacements, getSigns, topics, type TopicId } from "./topics";
 import type { BirthChart, ChartPointId, HouseId } from "./types";
 
 function describePoint(id: ChartPointId) {
@@ -11,14 +11,17 @@ function describePoint(id: ChartPointId) {
   return { id, ...planets[id] };
 }
 
-export function buildReadingContext(topicId: TopicId, chart: BirthChart | null) {
+export function buildReadingContext(
+  topicId: TopicId,
+  chart: BirthChart | null,
+) {
   const topic = topics[topicId];
-  const placements = getTopicPlacements(topicId, chart);
+  const placements = getPlacements(topicId, chart);
 
   // Las referencias del tema también sirven para preguntas sin carta natal.
   const references = {
     points: topic.points.map(describePoint),
-    signs: getTopicSigns(topicId, chart).map((id) => ({ id, ...signs[id] })),
+    signs: getSigns(topicId, chart).map((id) => ({ id, ...signs[id] })),
     houses: Object.entries(topic.houses).map(([key, focus]) => {
       const id = Number(key) as HouseId;
       return { id, ...houses[id], focus };
@@ -33,13 +36,17 @@ export function buildReadingContext(topicId: TopicId, chart: BirthChart | null) 
     ...(chart?.timeKnown &&
       point !== "midheaven" &&
       point !== "ascendant" &&
-      chart.midheavenConjunctions?.includes(point) && { conjunctMidheaven: true }),
+      chart.midheavenConjunctions?.includes(point) && {
+        conjunctMidheaven: true,
+      }),
   }));
 
   return {
     topic: { id: topicId, name: topic.name },
     references,
-    natal: chart ? { timeKnown: chart.timeKnown, placements: personalPlacements } : null,
+    natal: chart
+      ? { timeKnown: chart.timeKnown, placements: personalPlacements }
+      : null,
   };
 }
 

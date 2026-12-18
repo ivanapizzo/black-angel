@@ -87,14 +87,11 @@ export const topics = {
 export type TopicId = keyof typeof topics;
 
 // En identidad, el signo asociado depende del ascendente real de la persona.
-export function getTopicSigns(
-  topicId: TopicId,
-  chart: BirthChart | null,
-): SignId[] {
+export function getSigns(topicId: TopicId, chart: BirthChart | null): SignId[] {
   if (topicId === "identity" && chart?.timeKnown) return [chart.ascendant];
   return topics[topicId].symbolicSigns;
 }
-export function getTopicPlacements(topicId: TopicId, chart: BirthChart | null) {
+export function getPlacements(topicId: TopicId, chart: BirthChart | null) {
   if (!chart) return [];
 
   const topic: Topic = topics[topicId];
