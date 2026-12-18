@@ -17,3 +17,17 @@ export function buildMessages(question: string, sign: Sign, moonKeywords: string
     { role: "user", content: user },
   ];
 }
+
+// Prueba aislada de reescritura. Mantenemos el mismo contexto en ambas preguntas.
+export function rewriteMessages(question: string) {
+  return [
+    {
+      role: "system",
+      content: "You rewrite astrology text. Use ONLY the text in CONTEXT. Do not add anything else. Answer in Spanish, max 3 sentences.",
+    },
+    {
+      role: "user",
+      content: "CONTEXT: Luna en Tauro: necesita seguridad y calma, se afianza en lo cotidiano.\nQUESTION: " + question,
+    },
+  ];
+}

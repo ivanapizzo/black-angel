@@ -20,3 +20,12 @@ Para probar la reanudación con datos simulados, ejecutá `node --import tsx --t
 Para cambiar la pregunta usá `npm start -- "¿Qué me ayuda a sentirme segura?"`. Se mantienen la carta simulada y el tema. El prompt pide dos frases breves. El corte técnico de 100 tokens puede truncar la respuesta.
 
 Revisá si contesta la pregunta en español, usa la Luna en Tauro y evita inventar posiciones. La terminal muestra por separado la carga y la generación. wasm.mjs configura WebAssembly en Node con un hilo. Los tiempos pueden cambiar en un navegador.
+
+## WebGPU en el navegador
+
+Desde experiments/qwen ejecutá `npm run gpu`. Abrí vos la dirección local que muestra Vite. El navegador comprueba si ofrece un adaptador WebGPU. El modelo solo se carga al pulsar el botón.
+
+- Para reutilizar Qwen 0.5B q8, seleccioná la carpeta que contiene config.json, tokenizer.json, tokenizer_config.json, generation_config.json y onnx/model_quantized.onnx. Si está en la Papelera, sacala primero a una carpeta fuera del repositorio.
+- Para probar q4 seleccioná Hugging Face. La primera descarga incluye 786 MB de pesos más el tokenizador. Esta opción usa la caché del navegador y no comparte la descarga de Node.
+
+Cambiá la pregunta para comparar las respuestas sin recargar el modelo. Recargá la página para cambiar de variante. En prompt.ts, rewriteMessages define la prueba de reescritura. npm start sigue ejecutando el experimento anterior de terminal.

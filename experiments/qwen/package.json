@@ -3,7 +3,8 @@
   "type": "module",
   "scripts": {
     "start": "node --import tsx --import ./wasm.mjs run.ts",
-    "preview": "node --import tsx run.ts --preview"
+    "preview": "node --import tsx run.ts --preview",
+    "gpu": "vite --host 127.0.0.1 --port 5188 --strictPort"
   },
   "dependencies": {
     "@huggingface/transformers": "3.4.2",
