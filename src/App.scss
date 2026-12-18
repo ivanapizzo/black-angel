@@ -3,6 +3,7 @@
 body {
   margin: 0;
   font-family: ds.$font-body;
+  font-size: ds.$font-size-body;
 }
 
 main {
@@ -10,20 +11,6 @@ main {
   justify-content: center;
   align-items: center;
   min-height: 100dvh;
-  padding-block: 64px;
+  padding: 96px 12px;
   box-sizing: border-box;
-}
-
-.chat-stage {
-  position: relative;
-  max-width: 100%;
-
-  > .angel {
-    position: absolute;
-    bottom: 100%;
-    inset-inline: 0;
-    margin-inline: auto;
-    color: ds.$black;
-    pointer-events: none;
-  }
 }

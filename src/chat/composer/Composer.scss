@@ -1,34 +1,20 @@
 @use "../../design-system" as ds;
 
 .chat-composer {
+  @include ds.pixel-frame;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 12px 20px;
-  min-width: 180px;
-  text-decoration: none;
-  border: 0.8px solid ds.$black;
-
-  @include ds.pixel-frame;
-
+  padding: 12px clamp(10px, 4vw, 20px);
+  gap: 10px;
   &:focus-within::before {
     inset: 1.5 * ds.$frame-width;
   }
 
   &__input {
     font: inherit;
-  }
-
-  &__input {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     border: none;
     outline: none;
-    resize: none;
-    min-width: 180px;
     background: ds.$white;
-
     field-sizing: content;
     flex: 1;
     min-width: 0;
@@ -40,6 +26,10 @@
   &__send {
     width: 36px;
     height: 36px;
-    margin-left: 10px;
+    flex-shrink: 0;
+
+    &:focus-visible {
+      outline-color: ds.$white;
+    }
   }
 }

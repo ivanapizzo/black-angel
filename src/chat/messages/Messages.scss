@@ -1,0 +1,47 @@
+@use "../../design-system" as ds;
+
+.messages {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 6px;
+  line-height: 1.5;
+  scrollbar-width: thin;
+
+  &__wrapper--user {
+    filter: drop-shadow(2px 2px 0 ds.$black);
+
+    // box-shadow:
+    //   0 -2px #000,
+    //   0 2px #000,
+    //   -2px 0 #000,
+    //   2px 0 #000;
+  }
+
+  &__item {
+    width: fit-content;
+    max-width: 85%;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    &--user {
+      margin-left: auto;
+      box-sizing: border-box;
+      padding: 8px 12px;
+      @include ds.pixel-frame(1.5px, $step: ds.$pixel-size-small);
+      color: ds.$black;
+    }
+  }
+
+  > * + * {
+    margin-top: 24px;
+  }
+
+  &__pending {
+    display: block;
+    font-size: ds.$font-size-label;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+}

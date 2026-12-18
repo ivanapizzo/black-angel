@@ -1,0 +1,43 @@
+@use "../design-system" as ds;
+
+.chat {
+  --chat-limit: clamp(260px, 100dvh - 192px, 520px);
+
+  width: min(100%, 384px);
+  min-width: 0;
+  position: relative;
+
+  > .angel {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-left: -36px;
+
+    &[data-perch="left"] { left: 20%; }
+    &[data-perch="right"] { left: 80%; }
+    width: 72px;
+    height: 60px;
+    color: ds.$black;
+    pointer-events: none;
+  }
+
+  &__frame {
+    @include ds.pixel-frame(3px);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    max-height: var(--chat-limit);
+    gap: 16px;
+    padding: 20px clamp(16px, 6vw, 22px);
+  }
+
+  &__composer {
+    flex: none;
+  }
+
+  &__panel,
+  &__composer {
+    filter: drop-shadow(3px 3px 0 ds.$black);
+  }
+}
