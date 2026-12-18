@@ -1,3 +1,4 @@
+import { buildMessages } from "./prompt";
 import { ensureWeights, modelId } from "./download";
 import { buildReadingContext } from "../../src/astrology/context";
 
@@ -12,16 +13,8 @@ if (!moon || !("keywords" in moon.point)) throw new Error("Falta la Luna de prue
 const question = process.argv.slice(2).filter(arg => arg !== "--preview").join(" ").trim()
   || "¿Cómo puedo entender mejor mi tristeza?";
 
-const instructions = [
-  "Eres una astróloga especializada en astrología psicológica.",
-  "La persona tiene la Luna en " + moon.sign.name + ".",
-  "La Luna se relaciona con " + moon.point.keywords.join(", ") + ".",
-  moon.sign.name + " se asocia con " + moon.sign.keywords.join(", ") + ".",
-  "Usa estas asociaciones como una reflexión simbólica, sin inventar otros datos.",
-  "Responde en español, con cercanía, en un máximo de 80 palabras.",
-].join("\n");
-
-console.log(instructions, "\nPregunta:", question);
+const messages = buildMessages(question, moon.sign, moon.point.keywords);
+for (const { role, content } of messages) console.log(role, "\n" + content);
 if (process.argv.includes("--preview")) process.exit(0);
 
 const { pipeline, env } = await import("@huggingface/transformers");
@@ -40,10 +33,7 @@ console.timeEnd("Carga");
 try {
   console.log("Generando la respuesta…");
   console.time("Generación");
-  const result = await generate([
-    { role: "system", content: instructions },
-    { role: "user", content: question },
-  ], { do_sample: false, max_new_tokens: 100 });
+  const result = await generate(messages, { do_sample: false, max_new_tokens: 100 });
   console.timeEnd("Generación");
   const first = Array.isArray(result[0]) ? result[0][0] : result[0];
   const reply = first.generated_text;
