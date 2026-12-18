@@ -70,8 +70,3 @@ export type BirthChart =
       // Conjunciones confirmadas por el cálculo de la carta, incluso fuera de la casa 10.
       midheavenConjunctions?: PlanetId[];
     };
-
-// Una pregunta general también puede hacerse sin datos de nacimiento.
-export type ReadingContext = {
-  chart: BirthChart | null;
-};
