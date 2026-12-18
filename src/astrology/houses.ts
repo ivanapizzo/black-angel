@@ -6,13 +6,13 @@ export const houses = {
     name: "Casa I",
     keywords: ["presencia", "cuerpo", "personalidad"],
     lifeArea:
-      "La forma de presentarse ante los demás y abordar situaciones nuevas.",
+      "La forma de presentarse ante los demás y abordar situaciones nuevas",
   },
   2: {
     name: "Casa II",
     keywords: ["recursos propios", "dinero", "valor personal", "mi cuerpo"],
     lifeArea:
-      "La relación con lo que se posee, las capacidades propias y el sustento material.",
+      "La relación con lo que se posee, las capacidades propias y el sustento material",
   },
   3: {
     name: "Casa III",
@@ -24,19 +24,19 @@ export const houses = {
       "viajes cortos",
     ],
     lifeArea:
-      "Los intercambios cotidianos, la relación con hermanos y vecinos y el aprendizaje inicial.",
+      "Los intercambios cotidianos, la relación con hermanos y vecinos y el aprendizaje inicial",
   },
   4: {
     name: "Casa IV",
     keywords: ["hogar", "raíces", "familia", "emociones"],
     lifeArea:
-      "La vida privada y emocional, la historia familiar y la construcción de un lugar de pertenencia.",
+      "La vida privada y emocional, la historia familiar y la construcción de un lugar de pertenencia",
   },
   5: {
     name: "Casa V",
     keywords: ["juego", "creación", "romance", "hijos", "ego"],
     lifeArea:
-      "El disfrute de crear, jugar, enamorarse y compartir la propia expresión con otros.",
+      "El disfrute de crear, jugar, enamorarse y compartir la propia expresión con otros",
   },
   6: {
     name: "Casa VI",
@@ -55,7 +55,7 @@ export const houses = {
     name: "Casa VII",
     keywords: ["pareja", "sociedades", "acuerdos"],
     lifeArea:
-      "Los vínculos de a dos y la negociación de compromisos, diferencias y expectativas.",
+      "Los vínculos de a dos y la negociación de compromisos, diferencias y expectativas",
   },
   8: {
     name: "Casa VIII",
@@ -80,24 +80,24 @@ export const houses = {
       "filosofía de vida",
     ],
     lifeArea:
-      "La construcción de una visión del mundo a través del estudio y el contacto con otras culturas.",
+      "La construcción de una visión del mundo a través del estudio y el contacto con otras culturas",
   },
   10: {
     name: "Casa X",
     keywords: ["vocación", "profesión", "vida pública"],
     lifeArea:
-      "La trayectoria profesional, la relación con la autoridad y el lugar que se busca ocupar en la sociedad.",
+      "La trayectoria profesional, la relación con la autoridad y el lugar que se busca ocupar en la sociedad",
   },
   11: {
     name: "Casa XI",
     keywords: ["amistades", "grupos", "proyectos", "tecnología", "la sociedad"],
     lifeArea:
-      "La participación en redes de amistad y en proyectos colectivos de futuro.",
+      "La participación en redes de amistad y en proyectos colectivos de futuro",
   },
   12: {
     name: "Casa XII",
     keywords: ["retiro", "inconsciente", "vida interior", "el universo entero"],
     lifeArea:
-      "Los momentos de soledad y recogimiento y los patrones que cuesta reconocer en uno mismo.",
+      "Los momentos de soledad y recogimiento y los patrones que cuesta reconocer en uno mismo",
   },
 } satisfies Record<HouseId, House>;

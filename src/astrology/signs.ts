@@ -15,7 +15,7 @@ export const signs = {
       "explosivo",
     ],
     expression:
-      "Da el primer paso y descubre lo que quiere a través de la acción.",
+      "Da el primer paso y descubre lo que quiere a través de la acción",
   },
   taurus: {
     name: "Tauro",
@@ -29,7 +29,7 @@ export const signs = {
       "placer sensorial",
     ],
     expression:
-      "Avanza a su ritmo y busca sostener lo que le da seguridad y disfrute.",
+      "Avanza a su ritmo y busca sostener lo que le da seguridad y disfrute",
   },
   gemini: {
     name: "Géminis",
@@ -43,7 +43,7 @@ export const signs = {
       "comunicar",
     ],
     expression:
-      "Explora distintas perspectivas mediante preguntas, conversaciones y asociaciones de ideas.",
+      "Explora distintas perspectivas mediante preguntas, conversaciones y asociaciones de ideas",
   },
   cancer: {
     name: "Cáncer",
@@ -59,7 +59,7 @@ export const signs = {
       "intuición",
     ],
     expression:
-      "Se guía por la resonancia emocional de lo vivido y busca crear espacios de confianza.",
+      "Se guía por la resonancia emocional de lo vivido y busca crear espacios de confianza",
   },
   leo: {
     name: "Leo",
@@ -73,7 +73,7 @@ export const signs = {
       "liderazgo",
     ],
     expression:
-      "Busca darle un sello personal a lo que hace y compartirlo con los demás.",
+      "Busca darle un sello personal a lo que hace y compartirlo con los demás",
   },
   virgo: {
     name: "Virgo",
@@ -81,7 +81,7 @@ export const signs = {
     modality: "mutable",
     keywords: ["discernimiento", "detalle", "mejora", "elocuencia", "servicio"],
     expression:
-      "Observa cómo funciona cada parte y ajusta lo necesario para que el conjunto funcione mejor.",
+      "Observa cómo funciona cada parte y ajusta lo necesario para que el conjunto funcione mejor",
   },
   libra: {
     name: "Libra",
@@ -97,7 +97,7 @@ export const signs = {
       "social",
     ],
     expression:
-      "Considera la perspectiva del otro y busca acuerdos cuando hay deseos distintos.",
+      "Considera la perspectiva del otro y busca acuerdos cuando hay deseos distintos",
   },
   scorpio: {
     name: "Escorpio",
@@ -111,7 +111,7 @@ export const signs = {
       "transformación",
     ],
     expression:
-      "Indaga en lo que queda implícito y explora cuánto puede confiar y mostrarse vulnerable.",
+      "Indaga en lo que queda implícito y explora cuánto puede confiar y mostrarse vulnerable",
   },
   sagittarius: {
     name: "Sagitario",
@@ -126,7 +126,7 @@ export const signs = {
       "expansión",
     ],
     expression:
-      "Busca un sentido más amplio a través de experiencias que desafían lo aprendido.",
+      "Busca un sentido más amplio a través de experiencias que desafían lo aprendido",
   },
   capricorn: {
     name: "Capricornio",
@@ -142,7 +142,7 @@ export const signs = {
       "construcción",
     ],
     expression:
-      "Define una meta y organiza los pasos y recursos necesarios para alcanzarla.",
+      "Define una meta y organiza los pasos y recursos necesarios para alcanzarla",
   },
   aquarius: {
     name: "Acuario",
@@ -158,7 +158,7 @@ export const signs = {
       "disociación",
     ],
     expression:
-      "Toma distancia de las convenciones y busca participar en lo colectivo con un criterio propio.",
+      "Toma distancia de las convenciones y busca participar en lo colectivo con un criterio propio",
   },
   pisces: {
     name: "Piscis",
@@ -174,6 +174,6 @@ export const signs = {
       "fantasías",
     ],
     expression:
-      "Se deja orientar por imágenes, intuiciones y emociones que percibe en su entorno.",
+      "Se deja orientar por imágenes, intuiciones y emociones que percibe en su entorno",
   },
 } satisfies Record<SignId, Sign>;

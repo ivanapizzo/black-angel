@@ -12,7 +12,7 @@ export const planets = {
       "brillo propio",
     ],
     psychologicalFunction:
-      "Reconocer lo que da sentido a las propias decisiones y expresarse con autenticidad.",
+      "Reconocer lo que da sentido a las propias decisiones y expresarse con autenticidad",
     questions: [
       "¿Cuándo siento que brillo?",
       "¿Qué elijo por deseo propio?",
@@ -23,7 +23,7 @@ export const planets = {
     name: "Luna",
     keywords: ["necesidades emocionales", "cuidado", "seguridad", "infancia"],
     psychologicalFunction:
-      "Buscar refugio emocional y reconocer las formas aprendidas de cuidar y recibir cuidado.",
+      "Buscar refugio emocional y reconocer las formas aprendidas de cuidar y recibir cuidado",
     questions: [
       "¿Qué necesito para sentirme a salvo?",
       "¿Cómo busco consuelo?",
@@ -40,7 +40,7 @@ export const planets = {
       "formas de comunicarme",
     ],
     psychologicalFunction:
-      "Organizar lo que se percibe, conectar ideas y poner en palabras la experiencia.",
+      "Organizar lo que se percibe, conectar ideas y poner en palabras la experiencia",
     questions: [
       "¿Cómo aprendo?",
       "¿Cómo explico lo que pienso?",
@@ -51,14 +51,14 @@ export const planets = {
     name: "Venus",
     keywords: ["vínculos", "atracción", "placer", "valores"],
     psychologicalFunction:
-      "Reconocer lo que se valora y disfruta, expresar afecto y buscar reciprocidad en los vínculos.",
+      "Reconocer lo que se valora y disfruta, expresar afecto y buscar reciprocidad en los vínculos",
     questions: ["¿Qué me atrae de alguien?", "¿Cómo doy y recibo afecto?"],
   },
   mars: {
     name: "Marte",
     keywords: ["deseo", "iniciativa", "enojo", "límites", "acción"],
     psychologicalFunction:
-      "Actuar para conseguir lo que se desea y defender la propia posición cuando hay un conflicto.",
+      "Actuar para conseguir lo que se desea y defender la propia posición cuando hay un conflicto",
     questions: [
       "¿Cómo tomo la iniciativa en un vínculo?",
       "¿Qué hago cuando me enojo?",
@@ -76,7 +76,7 @@ export const planets = {
       "mente subjetiva",
     ],
     psychologicalFunction:
-      "Dar sentido a lo vivido y explorar posibilidades más allá de lo conocido.",
+      "Dar sentido a lo vivido y explorar posibilidades más allá de lo conocido",
     questions: [
       "¿Qué me anima a probar algo nuevo?",
       "¿Qué creencias guían mis decisiones?",
@@ -86,7 +86,7 @@ export const planets = {
     name: "Saturno",
     keywords: ["límites", "responsabilidad", "tiempo", "estructura"],
     psychologicalFunction:
-      "Reconocer límites, asumir compromisos y desarrollar capacidades con la práctica.",
+      "Reconocer límites, asumir compromisos y desarrollar capacidades con la práctica",
     questions: [
       "¿Dónde me exijo demasiado?",
       "¿Qué me cuesta sostener en el tiempo?",
@@ -105,7 +105,7 @@ export const planets = {
       "política",
     ],
     psychologicalFunction:
-      "Cuestionar las convenciones y ensayar formas propias de vivir.",
+      "Cuestionar las convenciones y ensayar formas propias de vivir",
     questions: [
       "¿Dónde necesito más libertad?",
       "¿Qué expectativas ajenas quiero revisar?",
@@ -121,14 +121,14 @@ export const planets = {
       "naturaleza",
     ],
     psychologicalFunction:
-      "Conectar con lo imaginado y sensibilizarse ante experiencias que trascienden lo individual.",
+      "Conectar con lo imaginado y sensibilizarse ante experiencias que trascienden lo individual",
     questions: ["¿Qué suelo idealizar?", "¿Qué despierta mi imaginación?"],
   },
   pluto: {
     name: "Plutón",
     keywords: ["poder", "control", "transformación"],
     psychologicalFunction:
-      "Explorar la relación con el poder y la capacidad de atravesar cambios profundos.",
+      "Explorar la relación con el poder y la capacidad de atravesar cambios profundos",
     questions: [
       "¿Qué me cuesta soltar?",
       "¿Cuándo siento que necesito tener el control?",
