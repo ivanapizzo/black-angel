@@ -16,7 +16,7 @@ export const planets = {
     questions: [
       "¿Cuándo siento que brillo?",
       "¿Qué elijo por deseo propio?",
-      "¿Que cosas me salen con mucha facilidad?",
+      "¿Qué cosas me salen con mucha facilidad?",
     ],
   },
   moon: {
@@ -27,7 +27,7 @@ export const planets = {
     questions: [
       "¿Qué necesito para sentirme a salvo?",
       "¿Cómo busco consuelo?",
-      "¿A qué puedo recurrir cuando necesito confort",
+      "¿A qué puedo recurrir cuando necesito confort?",
     ],
   },
   mercury: {
@@ -62,7 +62,7 @@ export const planets = {
     questions: [
       "¿Cómo tomo la iniciativa en un vínculo?",
       "¿Qué hago cuando me enojo?",
-      "¿Qué significa el conflicto para mi?",
+      "¿Qué significa el conflicto para mí?",
     ],
   },
   jupiter: {

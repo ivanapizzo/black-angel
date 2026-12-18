@@ -29,12 +29,14 @@ export type SignId =
 
 export type HouseId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
-export type Planet = {
+export type ChartPointDefinition = {
   name: string;
   keywords: string[];
   psychologicalFunction: string;
   questions: string[];
 };
+
+export type Planet = ChartPointDefinition;
 
 export type Sign = {
   name: string;

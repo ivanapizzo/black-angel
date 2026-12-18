@@ -123,7 +123,7 @@ export const signs = {
       "libertad",
       "viajes",
       "vida social",
-      "expación",
+      "expansión",
     ],
     expression:
       "Busca un sentido más amplio a través de experiencias que desafían lo aprendido.",
@@ -139,7 +139,7 @@ export const signs = {
       "trabajo",
       "límites",
       "efectividad",
-      "construccion",
+      "construcción",
     ],
     expression:
       "Define una meta y organiza los pasos y recursos necesarios para alcanzarla.",
