@@ -1,3 +1,4 @@
+import { ensureWeights, modelId } from "./download";
 import { buildReadingContext } from "../../src/astrology/context";
 
 // Caso fijo para evaluar solo la redacción, sin clasificar la pregunta.
@@ -23,18 +24,21 @@ const instructions = [
 console.log(instructions, "\nPregunta:", question);
 if (process.argv.includes("--preview")) process.exit(0);
 
-const { pipeline } = await import("@huggingface/transformers");
-const model = process.env.QWEN_PATH || "onnx-community/Qwen2.5-0.5B-Instruct";
+const { pipeline, env } = await import("@huggingface/transformers");
+const model = process.env.QWEN_PATH || modelId;
 console.log("Modelo:", model);
-console.time("Descarga o carga desde caché");
+if (model === modelId) await ensureWeights(env.cacheDir);
+console.log("Cargando el modelo en memoria…");
+console.time("Carga");
 const generate = await pipeline("text-generation", model, {
   dtype: "q8",
   device: "auto",
   session_options: { executionProviders: ["wasm"] },
 });
-console.timeEnd("Descarga o carga desde caché");
+console.timeEnd("Carga");
 
 try {
+  console.log("Generando la respuesta…");
   console.time("Generación");
   const result = await generate([
     { role: "system", content: instructions },
