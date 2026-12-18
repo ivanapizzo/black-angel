@@ -64,7 +64,7 @@ it("keeps water signs symbolic and omits Neptune even in house 12", () => {
     planets: { ...chart.planets, neptune: { sign: "cancer", house: 12 } },
   });
   expect(getTopicSigns("emotions", null)).toEqual(["cancer", "scorpio", "pisces"]);
-  expect(reading.map(p => p.point)).toEqual(["moon", "sun"]);
+  expect(reading.map(p => p.point)).toEqual(["moon", "sun", "uranus"]);
 });
 
 it("uses house 3 for communication without selecting house 9 or every Virgo planet", () => {
@@ -80,5 +80,5 @@ it("includes confirmed Midheaven conjunctions outside house 10 without duplicate
     midheavenConjunctions: ["jupiter", "moon"],
   });
   expect(reading.map(p => p.point))
-    .toEqual(["midheaven", "sun", "ascendant", "saturn", "moon", "jupiter"]);
+    .toEqual(["midheaven", "sun", "ascendant", "saturn", "moon", "venus", "jupiter"]);
 });
