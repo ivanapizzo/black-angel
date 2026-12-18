@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { getTopicPlacements } from "./topics";
+import { getTopicPlacements, getTopicSigns } from "./topics";
 import type { BirthChart } from "./types";
 
 const chart = {
@@ -33,6 +33,7 @@ it("uses confirmed signs without inferring an ascendant or houses", () => {
 it("uses the actual Venus sign and includes planets in houses 5 and 7", () => {
   expect(getTopicPlacements("relationships", chart)).toEqual([
     { point: "venus", sign: "leo", house: 1 },
+    { point: "mars", sign: "libra", house: 3 },
     { point: "moon", sign: "taurus", house: 10 },
     { point: "neptune", sign: "aquarius", house: 7 },
     { point: "pluto", sign: "sagittarius", house: 5 },
@@ -48,4 +49,36 @@ it("only includes the Midheaven when provided", () => {
   expect(getTopicPlacements("career", chart).some(p => p.point === "midheaven")).toBe(false);
   expect(getTopicPlacements("career", { ...chart, midheaven: "taurus" }))
     .toContainEqual({ point: "midheaven", sign: "taurus" });
+});
+
+it("uses the actual rising sign for identity and only adds house 1 occupants", () => {
+  expect(getTopicSigns("identity", chart)).toEqual(["leo"]);
+  expect(getTopicSigns("identity", { timeKnown: false, planets: {} })).toEqual([]);
+  expect(getTopicPlacements("identity", chart).map(p => p.point))
+    .toEqual(["sun", "ascendant", "venus"]);
+});
+
+it("keeps water signs symbolic and omits Neptune even in house 12", () => {
+  const reading = getTopicPlacements("emotions", {
+    ...chart,
+    planets: { ...chart.planets, neptune: { sign: "cancer", house: 12 } },
+  });
+  expect(getTopicSigns("emotions", null)).toEqual(["cancer", "scorpio", "pisces"]);
+  expect(reading.map(p => p.point)).toEqual(["moon", "sun"]);
+});
+
+it("uses house 3 for communication without selecting house 9 or every Virgo planet", () => {
+  expect(getTopicSigns("communication", chart)).toEqual(["gemini", "virgo"]);
+  expect(getTopicPlacements("communication", chart).map(p => p.point))
+    .toEqual(["mercury", "mars"]);
+});
+
+it("includes confirmed Midheaven conjunctions outside house 10 without duplicates", () => {
+  const reading = getTopicPlacements("career", {
+    ...chart,
+    midheaven: "taurus",
+    midheavenConjunctions: ["jupiter", "moon"],
+  });
+  expect(reading.map(p => p.point))
+    .toEqual(["midheaven", "sun", "ascendant", "saturn", "moon", "jupiter"]);
 });

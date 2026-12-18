@@ -1,11 +1,9 @@
 import type { BirthChart, ChartPointId, HouseId, PlanetId, SignId } from "./types";
 
-type TopicPoint = ChartPointId | "midheaven";
-
 type Topic = {
   name: string;
   questions: string[];
-  points: TopicPoint[];
+  points: ChartPointId[];
   houses: Partial<Record<HouseId, string>>;
   symbolicSigns: SignId[];
 };
@@ -15,7 +13,7 @@ export const topics = {
   relationships: {
     name: "Amor y vínculos",
     questions: ["¿Cómo demuestro afecto?", "¿Qué busco en una pareja?"],
-    points: ["venus", "moon"],
+    points: ["venus", "mars", "moon"],
     houses: { 7: "Pareja y acuerdos", 5: "Romance y enamoramiento" },
     symbolicSigns: ["libra"],
   },
@@ -28,29 +26,29 @@ export const topics = {
   },
   identity: {
     name: "Personalidad e identidad",
-    questions: ["¿Cómo me ven los demás?", "¿Cómo afirmo lo que quiero?"],
-    points: ["sun", "ascendant", "mars"],
+    questions: ["¿Cómo me ven los demás?", "¿Qué rasgos me identifican?"],
+    points: ["sun", "ascendant"],
     houses: { 1: "Presencia y forma de presentarse ante el mundo" },
     symbolicSigns: [],
   },
   emotions: {
     name: "Emociones",
     questions: ["¿Qué me da seguridad?", "¿Qué emociones me cuesta reconocer?"],
-    points: ["moon", "neptune"],
+    points: ["moon"],
     houses: { 4: "Refugio y pertenencia", 12: "Vida interior y emociones inconscientes" },
-    symbolicSigns: ["cancer", "pisces"],
+    symbolicSigns: ["cancer", "scorpio", "pisces"],
   },
   communication: {
     name: "Comunicación",
-    questions: ["¿Cómo expreso mis ideas?", "¿Cómo formo mis propias creencias?"],
+    questions: ["¿Cómo expreso mis ideas?", "¿Cómo escucho a los demás?"],
     points: ["mercury"],
-    houses: { 3: "Comunicación cotidiana y aprendizaje", 9: "Filosofía y creencias" },
-    symbolicSigns: ["gemini"],
+    houses: { 3: "Comunicación cotidiana y aprendizaje" },
+    symbolicSigns: ["gemini", "virgo"],
   },
   career: {
     name: "Vocación y trabajo",
     questions: ["¿Qué me motiva profesionalmente?", "¿Qué rutina laboral me favorece?"],
-    points: ["midheaven", "saturn", "sun"],
+    points: ["midheaven", "sun", "ascendant", "saturn"],
     houses: { 10: "Vocación y trayectoria profesional", 6: "Trabajo cotidiano y hábitos" },
     symbolicSigns: [],
   },
@@ -62,18 +60,22 @@ export const topics = {
       4: "Raíces, hogar y experiencias de cuidado",
       10: "Figuras de autoridad y expectativas familiares",
     },
-    symbolicSigns: [],
+    symbolicSigns: ["cancer", "taurus"],
   },
 } satisfies Record<string, Topic>;
 
 export type TopicId = keyof typeof topics;
 
-// Una consulta general conserva el tema, pero no aporta posiciones personales.
+// En identidad, el signo asociado depende del ascendente real de la persona.
+export function getTopicSigns(topicId: TopicId, chart: BirthChart | null): SignId[] {
+  if (topicId === "identity" && chart?.timeKnown) return [chart.ascendant];
+  return topics[topicId].symbolicSigns;
+}
 export function getTopicPlacements(topicId: TopicId, chart: BirthChart | null) {
   if (!chart) return [];
 
   const topic: Topic = topics[topicId];
-  const placements: { point: TopicPoint; sign: SignId; house?: HouseId }[] = [];
+  const placements: { point: ChartPointId; sign: SignId; house?: HouseId }[] = [];
 
   for (const point of topic.points) {
     if (point === "ascendant" || point === "midheaven") {
@@ -89,7 +91,12 @@ export function getTopicPlacements(topicId: TopicId, chart: BirthChart | null) {
   if (chart.timeKnown) {
     for (const [id, position] of Object.entries(chart.planets)) {
       const point = id as PlanetId;
-      if (topic.houses[position.house] && !topic.points.includes(point)) {
+      if (topic.points.includes(point)) continue;
+      if (topicId === "emotions" && point === "neptune") continue;
+
+      const onMidheaven =
+        topicId === "career" && chart.midheavenConjunctions?.includes(point);
+      if (topic.houses[position.house] || onMidheaven) {
         placements.push({ point, ...position });
       }
     }

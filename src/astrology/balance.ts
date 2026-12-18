@@ -1,5 +1,7 @@
 import { signs } from "./signs";
-import type { BirthChart, ChartPointId, Sign, SignId } from "./types";
+import type { BirthChart, PlanetId, Sign, SignId } from "./types";
+
+type BalancePoint = PlanetId | "ascendant";
 
 // Criterio inicial de Black Angel. Cada posición aporta su peso a ambos repartos.
 const weights = {
@@ -14,7 +16,7 @@ const weights = {
   uranus: 0.5,
   neptune: 0.5,
   pluto: 0.5,
-} satisfies Record<ChartPointId, number>;
+} satisfies Record<BalancePoint, number>;
 
 function summarize<Key extends string>(points: Record<Key, number>, total: number) {
   const keys = Object.keys(points) as Key[];
@@ -48,7 +50,7 @@ export function calculateBalance(chart: BirthChart) {
     total += weight;
   }
 
-  for (const point of Object.keys(weights) as ChartPointId[]) {
+  for (const point of Object.keys(weights) as BalancePoint[]) {
     if (point === "ascendant") {
       if (chart.timeKnown) add(chart.ascendant, weights.ascendant);
     } else {
