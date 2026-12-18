@@ -59,11 +59,13 @@ export type BirthChart =
       timeKnown: false;
       planets: Partial<Record<PlanetId, { sign: SignId; house?: never }>>;
       ascendant?: never;
+      midheaven?: never;
     }
   | {
       timeKnown: true;
       planets: Record<PlanetId, { sign: SignId; house: HouseId }>;
       ascendant: SignId;
+      midheaven?: SignId;
     };
 
 // Una pregunta general también puede hacerse sin datos de nacimiento.
