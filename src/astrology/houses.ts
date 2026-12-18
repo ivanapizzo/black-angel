@@ -49,7 +49,7 @@ export const houses = {
       "rutina",
     ],
     lifeArea:
-      "La organización de las rutinas, las tareas diarias y el cuidado del cuerpo. La salud y enfermedad. El servicio terrenal",
+      "La organización de las rutinas, las tareas diarias y el cuidado del cuerpo. La salud y la enfermedad. El servicio terrenal",
   },
   7: {
     name: "Casa VII",
