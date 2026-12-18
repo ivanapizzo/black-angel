@@ -1,4 +1,10 @@
-import type { BirthChart, ChartPointId, HouseId, PlanetId, SignId } from "./types";
+import type {
+  BirthChart,
+  ChartPointId,
+  HouseId,
+  PlanetId,
+  SignId,
+} from "./types";
 
 type Topic = {
   name: string;
@@ -35,7 +41,11 @@ export const topics = {
     name: "Emociones",
     questions: ["¿Qué me da seguridad?", "¿Qué emociones me cuesta reconocer?"],
     points: ["moon"],
-    houses: { 4: "Refugio y pertenencia", 12: "Vida interior y emociones inconscientes" },
+    houses: {
+      4: "Refugio y pertenencia",
+      8: "profundidad e intimidad, luz y sombra, sexo",
+      12: "Vida interior y emociones inconscientes",
+    },
     symbolicSigns: ["cancer", "scorpio", "pisces"],
   },
   communication: {
@@ -47,14 +57,24 @@ export const topics = {
   },
   career: {
     name: "Vocación y trabajo",
-    questions: ["¿Qué me motiva profesionalmente?", "¿Qué rutina laboral me favorece?"],
+    questions: [
+      "¿Qué me motiva profesionalmente?",
+      "¿Qué rutina laboral me favorece?",
+    ],
     points: ["midheaven", "sun", "ascendant", "saturn"],
-    houses: { 10: "Vocación y trayectoria profesional", 6: "Trabajo cotidiano y hábitos" },
+    houses: {
+      10: "Vocación y trayectoria profesional",
+      6: "Trabajo cotidiano y hábitos",
+      1: "Personalidad",
+    },
     symbolicSigns: [],
   },
   family: {
     name: "Familia",
-    questions: ["¿Qué aprendí sobre el cuidado en casa?", "¿Qué espera mi familia de mí?"],
+    questions: [
+      "¿Qué aprendí sobre el cuidado en casa?",
+      "¿Qué espera mi familia de mí?",
+    ],
     points: ["moon", "saturn"],
     houses: {
       4: "Raíces, hogar y experiencias de cuidado",
@@ -67,7 +87,10 @@ export const topics = {
 export type TopicId = keyof typeof topics;
 
 // En identidad, el signo asociado depende del ascendente real de la persona.
-export function getTopicSigns(topicId: TopicId, chart: BirthChart | null): SignId[] {
+export function getTopicSigns(
+  topicId: TopicId,
+  chart: BirthChart | null,
+): SignId[] {
   if (topicId === "identity" && chart?.timeKnown) return [chart.ascendant];
   return topics[topicId].symbolicSigns;
 }
@@ -75,7 +98,8 @@ export function getTopicPlacements(topicId: TopicId, chart: BirthChart | null) {
   if (!chart) return [];
 
   const topic: Topic = topics[topicId];
-  const placements: { point: ChartPointId; sign: SignId; house?: HouseId }[] = [];
+  const placements: { point: ChartPointId; sign: SignId; house?: HouseId }[] =
+    [];
 
   for (const point of topic.points) {
     if (point === "ascendant" || point === "midheaven") {
