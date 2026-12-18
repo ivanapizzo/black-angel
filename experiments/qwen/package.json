@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --import tsx --import ./wasm.mjs run.ts",
+    "preview": "node --import tsx run.ts --preview"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.4.2",
+    "onnxruntime-web": "1.22.0-dev.20250306-ccf8fdd9ea",
+    "tsx": "4.20.6"
+  }
+}

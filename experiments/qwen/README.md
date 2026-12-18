@@ -1,0 +1,20 @@
+# Lectura con Qwen 2.5 0.5B
+
+Esta prueba de terminal usa una carta simulada con Luna en Tauro y el tema emociones. Solo evalúa la redacción. No cambia el chat ni usa Firebase, MiniLM o una API de pago.
+
+Con Node 22.23.1, desde la raíz del proyecto
+
+```sh
+cd experiments/qwen
+npm ci --ignore-scripts
+npm run preview
+```
+
+La vista previa permite leer el prompt antes de descargar el modelo. Abrí run.ts para editarlo. Para generar una respuesta, elegí una de estas opciones desde esa misma carpeta.
+
+- Con descarga automática de Hugging Face y caché local, ejecutá `npm start`. Los pesos q8 ocupan 512 MB más el tokenizador.
+- Con una copia local que contenga config.json, el tokenizador y onnx/model_quantized.onnx, ejecutá `QWEN_PATH="/ruta/al/modelo" npm start`.
+
+Para cambiar la pregunta usá `npm start -- "¿Qué me ayuda a sentirme segura?"`. Se mantienen la carta simulada y el tema. El límite de 80 palabras es una instrucción. El corte técnico de 100 tokens puede truncar la respuesta.
+
+Revisá si contesta la pregunta en español, usa la Luna en Tauro y evita inventar posiciones. La terminal muestra por separado la carga y la generación. wasm.mjs configura WebAssembly en Node con un hilo. Los tiempos pueden cambiar en un navegador.
