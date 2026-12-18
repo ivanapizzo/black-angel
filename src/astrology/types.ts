@@ -11,7 +11,7 @@ export type PlanetId =
   | "neptune"
   | "pluto";
 
-export type ChartPointId = PlanetId | "ascendant";
+export type ChartPointId = PlanetId | "ascendant" | "midheaven";
 
 export type SignId =
   | "aries"
@@ -59,11 +59,16 @@ export type BirthChart =
       timeKnown: false;
       planets: Partial<Record<PlanetId, { sign: SignId; house?: never }>>;
       ascendant?: never;
+      midheaven?: never;
+      midheavenConjunctions?: never;
     }
   | {
       timeKnown: true;
       planets: Record<PlanetId, { sign: SignId; house: HouseId }>;
       ascendant: SignId;
+      midheaven?: SignId;
+      // Conjunciones confirmadas por el cálculo de la carta, incluso fuera de la casa 10.
+      midheavenConjunctions?: PlanetId[];
     };
 
 // Una pregunta general también puede hacerse sin datos de nacimiento.
