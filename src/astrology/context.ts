@@ -2,7 +2,7 @@ import { ascendant, ascendantBySign } from "./ascendant";
 import { houses } from "./houses";
 import { planets } from "./planets";
 import { signs } from "./signs";
-import { getPlacements, getSigns, topics, type TopicId } from "./topics";
+import { getHouses, getPlacements, getSigns, topics, type PlacementPriority, type TopicId } from "./topics";
 import type { BirthChart, ChartPointId, HouseId } from "./types";
 
 function describePoint(id: ChartPointId) {
@@ -17,18 +17,35 @@ export function buildReadingContext(
 ) {
   const topic = topics[topicId];
   const placements = getPlacements(topicId, chart);
+  const { primaryHouses, complementaryHouses } = getHouses(topicId, chart);
+  const complementaryPoints: ChartPointId[] =
+    "complementaryPoints" in topic ? topic.complementaryPoints : [];
+
+  function describeHouses(
+    definitions: Partial<Record<HouseId, string>>,
+    priority: PlacementPriority,
+  ) {
+    return Object.entries(definitions).map(([key, focus]) => {
+      const id = Number(key) as HouseId;
+      return { id, ...houses[id], focus, priority };
+    });
+  }
 
   // Las referencias del tema también sirven para preguntas sin carta natal.
   const references = {
-    points: topic.points.map(describePoint),
+    points: [
+      ...topic.primaryPoints.map(id => ({ ...describePoint(id), priority: "primary" as const })),
+      ...complementaryPoints.map(id => ({ ...describePoint(id), priority: "complementary" as const })),
+    ],
     signs: getSigns(topicId, chart).map((id) => ({ id, ...signs[id] })),
-    houses: Object.entries(topic.houses).map(([key, focus]) => {
-      const id = Number(key) as HouseId;
-      return { id, ...houses[id], focus };
-    }),
+    houses: [
+      ...describeHouses(primaryHouses, "primary"),
+      ...describeHouses(complementaryHouses, "complementary"),
+    ],
   };
 
-  const personalPlacements = placements.map(({ point, sign, house }) => ({
+  const personalPlacements = placements.map(({ point, sign, house, priority }) => ({
+    priority,
     point: describePoint(point),
     sign: { id: sign, ...signs[sign] },
     house: house ? { id: house, ...houses[house] } : null,

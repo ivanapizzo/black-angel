@@ -98,7 +98,7 @@
     </div>
     <label for="question">Pregunta</label>
     <select id="question">
-      <optgroup label="Luna en Tauro">
+      <optgroup label="Emociones" data-topic="emotions">
         <option>¿Cómo es mi Luna en Tauro?</option>
         <option>
           ¿Cómo puedo entender mi tristeza a partir de mi Luna en Tauro?
@@ -108,12 +108,17 @@
         <option>¿Cómo puedo afrontar los cambios en mis rutinas?</option>
         <option>¿Qué puede ayudarme a procesar mis emociones?</option>
       </optgroup>
-      <optgroup label="Medio Cielo en Leo">
-        <option data-context="career">¿En qué tipo de trabajo podría sentirme más realizada?</option>
-        <option data-context="career">¿Cómo puedo aportar creatividad en mi trabajo?</option>
-        <option data-context="career">¿Qué papel podría asumir dentro de un equipo de trabajo?</option>
+      <optgroup label="Vocación y trabajo" data-topic="career">
+        <option>¿En qué tipo de trabajo podría sentirme más realizada?</option>
+        <option>¿Cómo puedo aportar creatividad en mi trabajo?</option>
+        <option>¿Qué papel podría asumir dentro de un equipo de trabajo?</option>
+      </optgroup>
+      <optgroup label="Personalidad e identidad" data-topic="identity">
+        <option>¿Qué primera impresión podría dar al conocer gente nueva?</option>
+        <option>¿Cómo puedo expresar mi personalidad con más autenticidad?</option>
       </optgroup>
     </select>
+    <small>Carta simulada: Luna en Tauro, Medio Cielo en Leo y Ascendente en Escorpio.</small>
     <details open>
       <summary>Mensajes enviados al modelo</summary>
       <pre id="preview"></pre>

@@ -1,3 +1,4 @@
+import type { ReadingContext } from "../../src/astrology/context";
 import type { Sign } from "../../src/astrology/types";
 
 export function buildMessages(
@@ -72,6 +73,91 @@ export function rewriteMessages(
     {
       role: "user",
       content: `CONTEXT: Luna en Tauro: necesita seguridad emocional, encuentra calma en las rutinas, el contacto físico y la naturaleza. Necesita tiempo para procesar sus emociones.\nQUESTION: ${question}${noThink ? "\n/no_think" : ""}`,
+    },
+  ];
+}
+
+function describeFunction(point: NonNullable<ReadingContext["natal"]>["placements"][number]["point"]) {
+  return "psychologicalFunction" in point
+    ? point.psychologicalFunction
+    : "Vocación, aspiraciones profesionales e imagen pública";
+}
+
+// Presentamos solo las posiciones relevantes, sin repetir todo el catálogo.
+export function formatReadingContext(context: ReadingContext): string {
+  const lines = [`Tema: ${context.topic.name}.`];
+
+  if (!context.natal) {
+    lines.push("No hay carta natal. Las siguientes son referencias simbólicas generales:");
+    for (const point of context.references.points) {
+      lines.push(`${point.priority === "primary" ? "Energía principal" : "Energía complementaria"} — ${point.name}: ${describeFunction(point)}.`);
+    }
+    for (const sign of context.references.signs) {
+      lines.push(`${sign.name}: ${sign.keywords.join(", ")}. ${sign.expression}.`);
+    }
+    for (const house of context.references.houses) {
+      lines.push(`Casa ${house.id} (${house.priority === "primary" ? "principal" : "complementaria"}): ${house.focus}. ${house.lifeArea}.`);
+    }
+    return lines.join("\n");
+  }
+
+  lines.push("Posiciones relevantes de la carta natal:");
+  if (!context.natal.timeKnown) {
+    lines.push("Hora de nacimiento desconocida; no hay casas ni ángulos confirmados.");
+  }
+  if (!context.natal.placements.length) {
+    lines.push("No hay posiciones personales confirmadas para este tema.");
+  }
+
+  for (const placement of context.natal.placements) {
+    const { point, sign, house } = placement;
+    lines.push(
+      "",
+      `Posición natal (${placement.priority === "primary" ? "energía principal" : "energía complementaria"}): ${point.name} en ${sign.name}${house ? ` (casa ${house.id})` : ""}.`,
+      `Función general de ${point.name}: ${describeFunction(point)}.`,
+      `Características generales de ${sign.name}: ${sign.keywords.join(", ")}. ${sign.expression}.`,
+    );
+    if (house) lines.push(`Significado general de la casa ${house.id}: ${house.lifeArea}.`);
+    if (placement.reading) {
+      lines.push(`Interpretación de ${point.name} en ${sign.name}:\n${placement.reading}.`);
+    }
+    if (placement.conjunctMidheaven) lines.push("  Conjunción confirmada con el Medio Cielo.");
+    // Ejemplos ya probados; se ampliarán en el catálogo en otra etapa.
+    if (point.id === "midheaven" && sign.id === "leo") {
+      lines.push(
+        "  Ejemplos posibles: actuación, artes, diseño, comunicación creativa o liderazgo de proyectos. Dar un sello propio a un proyecto o presentar tus ideas.",
+      );
+    }
+  }
+
+  return lines.join("\n");
+}
+
+export function buildReadingMessages(
+  question: string,
+  context: ReadingContext,
+  noThink = false,
+) {
+  // Prueba controlada: aislar la lectura específica del Ascendente.
+  const ascendant = context.natal?.placements.find(
+    placement => placement.point.id === "ascendant",
+  );
+  const readingContext =
+    context.topic.id === "identity" &&
+    question === "¿Qué primera impresión podría dar al conocer gente nueva?" &&
+    ascendant?.reading
+      ? `Posición natal (energía principal): Ascendente en ${ascendant.sign.name}.\nInterpretación del Ascendente en ${ascendant.sign.name}:\n${ascendant.reading}`
+      : formatReadingContext(context);
+
+  return [
+    {
+      role: "system",
+      content:
+        "Eres una astróloga cercana. Usas la astrología como metáfora para explorar preguntas personales. Responde en español, directamente a la persona, en tres o cuatro frases breves. Prioriza las energías principales que respondan a la pregunta. Usa las complementarias solo si aportan algo pertinente. Si no hay energías principales confirmadas, apóyate en las complementarias disponibles. Ofrece un ejemplo concreto. Utiliza únicamente los datos proporcionados. Si faltan datos, acláralo.",
+    },
+    {
+      role: "user",
+      content: `CONTEXT:\n${readingContext}\nQUESTION: ${question}${noThink ? "\n/no_think" : ""}`,
     },
   ];
 }

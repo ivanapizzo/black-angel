@@ -1,4 +1,6 @@
-import { rewriteMessages } from "./prompt";
+import { buildReadingContext } from "../../src/astrology/context";
+import { demoChart } from "./demo-chart";
+import { buildReadingMessages } from "./prompt";
 
 const element = <T extends HTMLElement>(id: string) =>
   document.getElementById(id) as T;
@@ -15,12 +17,15 @@ let supportsFP16 = false;
 const isQwen3 = () => source.value.startsWith("qwen3-");
 const isLocal = () =>
   source.value === "q8" || source.value === "qwen3-local-q4f16";
-const messages = () =>
-  rewriteMessages(
-    question.value,
-    isQwen3(),
-    question.selectedOptions[0]?.dataset.context === "career" ? "career" : "moon",
-  );
+function messages() {
+  const selectedTopic = question.selectedOptions[0]?.closest("optgroup")?.dataset.topic;
+  const topicId =
+    selectedTopic === "career" || selectedTopic === "identity"
+      ? selectedTopic
+      : "emotions";
+  const context = buildReadingContext(topicId, demoChart);
+  return buildReadingMessages(question.value, context, isQwen3());
+}
 
 function preview() {
   element("preview").textContent = messages()

@@ -23,7 +23,7 @@ const chart = {
 it("provides general references without inventing personal placements", () => {
   const { references, natal } = buildReadingContext("relationships", null);
   expect(natal).toBeNull();
-  expect(references.points.map(p => p.id)).toEqual(["venus", "mars", "moon"]);
+  expect(references.points.map(p => p.id)).toEqual(["venus", "moon", "ascendant", "mars"]);
   expect(references.signs.map(s => s.id)).toEqual(["libra"]);
   expect(references.houses).toContainEqual(
     expect.objectContaining({ id: 7, focus: "Pareja y acuerdos" }),
@@ -38,7 +38,7 @@ it("keeps the actual sign and house and includes relevant house occupants", () =
     house: { id: 1, lifeArea: expect.any(String) },
   });
   expect(natal?.placements.map(p => p.point.id)).toEqual([
-    "venus", "mars", "moon", "neptune", "pluto",
+    "venus", "moon", "neptune", "pluto", "ascendant", "mars",
   ]);
 });
 
@@ -68,4 +68,15 @@ it("preserves confirmed Midheaven conjunctions for career", () => {
   });
   const jupiter = natal?.placements.find(p => p.point.id === "jupiter");
   expect(jupiter).toMatchObject({ house: { id: 9 }, conjunctMidheaven: true });
+});
+
+it("exposes the same priorities to the prompt, including optional complementary houses", () => {
+  const { references, natal } = buildReadingContext("career", {
+    ...chart, midheaven: "taurus",
+  });
+  expect(references.houses.find(h => h.id === 10)?.priority).toBe("primary");
+  expect(references.houses.find(h => h.id === 1)?.priority).toBe("complementary");
+  expect(references.houses.find(h => h.id === 12)?.priority).toBe("complementary");
+  expect(natal?.placements.find(p => p.point.id === "midheaven")?.priority).toBe("primary");
+  expect(natal?.placements.find(p => p.point.id === "sun")?.priority).toBe("complementary");
 });
