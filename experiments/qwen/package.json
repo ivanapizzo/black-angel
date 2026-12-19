@@ -7,7 +7,7 @@
     "gpu": "vite --host 127.0.0.1 --port 5188 --strictPort"
   },
   "dependencies": {
-    "@huggingface/transformers": "3.4.2",
+    "@huggingface/transformers": "3.8.1",
     "onnxruntime-web": "1.22.0-dev.20250306-ccf8fdd9ea",
     "tsx": "4.20.6"
   }

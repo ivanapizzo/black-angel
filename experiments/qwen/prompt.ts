@@ -1,7 +1,12 @@
 import type { Sign } from "../../src/astrology/types";
 
-export function buildMessages(question: string, sign: Sign, moonKeywords: string[]) {
-  const system = "Eres una astróloga cercana. Usas la astrología como metáfora para explorar emociones. Responde en español, sin inventar datos.";
+export function buildMessages(
+  question: string,
+  sign: Sign,
+  moonKeywords: string[],
+) {
+  const system =
+    "Eres una astróloga cercana. Usas la astrología psicologica basada en el horoscopo como metáfora para explorar emociones. Responde en español, en un único párrafo de dos frases breves. Utiliza únicamente las asociaciones proporcionadas.";
 
   const user = [
     `Tengo la Luna en ${sign.name}.`,
@@ -9,7 +14,7 @@ export function buildMessages(question: string, sign: Sign, moonKeywords: string
     `${sign.name} se asocia con ${sign.keywords.join(", ")}.`,
     "",
     question,
-    "Respóndeme en dos frases breves. En la primera, relaciona mi pregunta con una sola de esas asociaciones. En la segunda, hazme una pregunta concreta que me ayude a reflexionar.",
+    "En la primera frase, relaciona mi pregunta con una asociación astrológica. En la segunda, ofrece una reflexión concreta basada en mi Luna.",
   ].join("\n");
 
   return [
@@ -19,15 +24,36 @@ export function buildMessages(question: string, sign: Sign, moonKeywords: string
 }
 
 // Prueba aislada de reescritura. Mantenemos el mismo contexto en ambas preguntas.
-export function rewriteMessages(question: string) {
+export function rewriteMessages(question: string, noThink: boolean = false) {
   return [
     {
       role: "system",
-      content: "You rewrite astrology text. Use ONLY the text in CONTEXT. Do not add anything else. Answer in Spanish, max 3 sentences.",
+      content:
+        "Eres una astróloga cercana. Usas la astrología como metáfora para explorar emociones. Responde en español, en un párrafo de dos frases breves. Utiliza únicamente las asociaciones proporcionadas.",
     },
     {
       role: "user",
-      content: "CONTEXT: Luna en Tauro: necesita seguridad y calma, se afianza en lo cotidiano.\nQUESTION: " + question,
+      content:
+        "CONTEXT: Luna en Virgo: encuentra calma en el orden y las rutinas.\nQUESTION: ¿Cómo es mi Luna en Virgo?",
+    },
+    {
+      role: "assistant",
+      content:
+        "Tu Luna en Virgo encuentra calma en el orden. Las rutinas pueden ayudarte a sentirte mejor.",
+    },
+    {
+      role: "user",
+      content:
+        "CONTEXT: Luna en Cáncer: encuentra seguridad emocional en el hogar y los vínculos familiares.\nQUESTION: ¿Cómo puedo entender mi tristeza?",
+    },
+    {
+      role: "assistant",
+      content:
+        "Tu Luna en Cáncer simboliza la necesidad de sentirte emocionalmente protegida. Quizás puedas preguntarte si últimamente has extrañado esa sensación de hogar.",
+    },
+    {
+      role: "user",
+      content: `CONTEXT: Luna en Tauro: necesita seguridad emocional, encuentra calma en las rutinas, el contacto físico y la naturaleza. Necesita tiempo para procesar sus emociones.\nQUESTION: ${question}${noThink ? "\n/no_think" : ""}`,
     },
   ];
 }

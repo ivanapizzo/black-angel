@@ -1,41 +1,115 @@
 <!doctype html>
 <html lang="es">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Black Angel · Prueba WebGPU</title>
-<style>
-  body{margin:0;background:#f6f4f1;color:#211d28;font:16px/1.5 system-ui}
-  main{max-width:620px;margin:6vh auto;padding:24px}
-  header{font: bold 14px monospace;letter-spacing:.1em}
-  h1{font-size:clamp(25px,5vw,36px);letter-spacing:-.04em;margin:16px 0}
-  label,summary{font-weight:600;display:block;margin:18px 0 6px}
-  button,select,input{font:inherit;max-width:100%;padding:10px;border:1px solid #88818c;background:white;border-radius:6px;box-sizing:border-box}
-  select,button{width:100%}button{background:#211d28;color:white;cursor:pointer;margin-top:18px}
-  button:disabled{opacity:.55;cursor:default}
-  summary{cursor:pointer}pre,output{white-space:pre-wrap;overflow-wrap:anywhere;display:block}
-  output{background:white;padding:16px;border-left:4px solid #8c6aa5}
-  small{display:block;margin-top:6px}#status{font-family:monospace}
-</style>
-<main>
-<header>✦ BLACK ANGEL / WEBGPU</header>
-<h1>Qwen 2.5 · 0.5B</h1>
-<p id="gpu" role="status">Comprobando WebGPU…</p>
-<label for="source">Modelo</label>
-<select id="source">
-<option value="q8">Carpeta local · q8 · sin descarga</option>
-<option value="q4">Hugging Face · q4 · 786 MB más tokenizador</option>
-</select>
-<div id="local">
-<label for="files">Carpeta del modelo 0.5B</label>
-<input id="files" type="file" webkitdirectory multiple>
-<small>Seleccioná la carpeta que contiene config.json y onnx. Los archivos se leen en tu navegador.</small>
-</div>
-<label for="question">Pregunta</label>
-<select id="question"><option>¿Cómo es mi Luna en Tauro?</option><option>¿Cómo puedo entender mejor mi tristeza?</option></select>
-<details open><summary>Mensajes enviados al modelo</summary><pre id="preview"></pre></details>
-<button id="run" disabled>Probar en WebGPU</button>
-<p id="status" role="status"></p>
-<output id="result">La respuesta aparecerá acá.</output>
-</main>
-<script type="module" src="./gpu.ts"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Black Angel · Prueba WebGPU</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f6f4f1;
+      color: #211d28;
+      font: 16px/1.5 system-ui;
+    }
+    main {
+      max-width: 620px;
+      margin: 6vh auto;
+      padding: 24px;
+    }
+    header {
+      font: bold 14px monospace;
+      letter-spacing: 0.1em;
+    }
+    h1 {
+      font-size: clamp(25px, 5vw, 36px);
+      letter-spacing: -0.04em;
+      margin: 16px 0;
+    }
+    label,
+    summary {
+      font-weight: 600;
+      display: block;
+      margin: 18px 0 6px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      max-width: 100%;
+      padding: 10px;
+      border: 1px solid #88818c;
+      background: white;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    select,
+    button {
+      width: 100%;
+    }
+    button {
+      background: #211d28;
+      color: white;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    summary {
+      cursor: pointer;
+    }
+    pre,
+    output {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      display: block;
+    }
+    output {
+      background: white;
+      padding: 16px;
+      border-left: 4px solid #8c6aa5;
+    }
+    small {
+      display: block;
+      margin-top: 6px;
+    }
+    #status {
+      font-family: monospace;
+    }
+  </style>
+  <main>
+    <header>✦ BLACK ANGEL / WEBGPU</header>
+    <h1>Qwen 2.5 · 0.5B</h1>
+    <p id="gpu" role="status">Comprobando WebGPU…</p>
+    <label for="source">Modelo</label>
+    <select id="source">
+      <option value="q8">Qwen 2.5 0.5B · local · q8</option>
+      <option value="q4">Qwen 2.5 0.5B · Hugging Face · q4</option>
+      <option value="qwen3-q4">Qwen 3 0.6B · Hugging Face · q4</option>
+      <option value="qwen3-local-q4">Qwen 3 0.6B · local · q4</option>
+    </select>
+    <div id="local">
+      <label for="files">Carpeta del modelo 0.5B</label>
+      <input id="files" type="file" webkitdirectory multiple />
+      <small
+        >Seleccioná la carpeta que contiene config.json y onnx. Los archivos se
+        leen en tu navegador.</small
+      >
+    </div>
+    <label for="question">Pregunta</label>
+    <select id="question">
+      <option>¿Cómo es mi Luna en Tauro?</option>
+      <option>
+        ¿Cómo puedo entender mi tristeza a partir de mi Luna en Tauro?
+      </option>
+    </select>
+    <details open>
+      <summary>Mensajes enviados al modelo</summary>
+      <pre id="preview"></pre>
+    </details>
+    <button id="run" disabled>Probar en WebGPU</button>
+    <p id="status" role="status"></p>
+    <output id="result">La respuesta aparecerá acá.</output>
+  </main>
+  <script type="module" src="./gpu.ts"></script>
 </html>
