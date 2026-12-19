@@ -10,10 +10,11 @@ const status = element("status");
 const result = element("result");
 
 let available = false;
+let supportsFP16 = false;
 
 const isQwen3 = () => source.value.startsWith("qwen3-");
 const isLocal = () =>
-  source.value === "q8" || source.value === "qwen3-local-q4";
+  source.value === "q8" || source.value === "qwen3-local-q4f16";
 const messages = () => rewriteMessages(question.value, isQwen3());
 
 function preview() {
@@ -25,16 +26,29 @@ function preview() {
 function update() {
   const local = isLocal();
   element("local").hidden = !local;
-  run.disabled = !available || (local && !files.files?.length);
-  run.textContent = local ? "Probar en WebGPU" : "Cargar q4 y probar en WebGPU";
+  const requiresFP16 = isQwen3() && !supportsFP16;
+  run.disabled = !available || requiresFP16 || (local && !files.files?.length);
+  run.textContent = available && requiresFP16
+    ? "WebGPU no admite FP16"
+    : local
+      ? "Probar en WebGPU"
+      : `Cargar ${isQwen3() ? "q4f16" : "q4"} y probar en WebGPU`;
 }
 
 async function checkGPU() {
   const gpu = (
-    navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }
+    navigator as Navigator & {
+      gpu?: {
+        requestAdapter(): Promise<{
+          features: { has(feature: string): boolean };
+        } | null>;
+      };
+    }
   ).gpu;
   try {
-    available = Boolean(await gpu?.requestAdapter());
+    const adapter = await gpu?.requestAdapter();
+    available = Boolean(adapter);
+    supportsFP16 = adapter?.features.has("shader-f16") ?? false;
     element("gpu").textContent = available
       ? "WebGPU disponible. El modelo todavía no se cargó."
       : "WebGPU no está disponible. Probá Chrome con aceleración gráfica en localhost.";
@@ -48,7 +62,7 @@ async function loadModel() {
   const { env, pipeline } = await import("@huggingface/transformers");
   const local = isLocal();
   const qwen3 = isQwen3();
-  const dtype = source.value === "q8" ? "q8" : "q4";
+  const dtype = qwen3 ? "q4f16" : source.value === "q8" ? "q8" : "q4";
   const model = qwen3
     ? "onnx-community/Qwen3-0.6B-ONNX"
     : "onnx-community/Qwen2.5-0.5B-Instruct";
@@ -66,8 +80,8 @@ async function loadModel() {
         (f) => [f.webkitRelativePath.split("/").slice(1).join("/"), f] as const,
       ),
     );
-    const onnxFile = qwen3 ? "onnx/model_q4.onnx" : "onnx/model_quantized.onnx";
-    const expectedSize = qwen3 ? 919096585 : 512096557;
+    const onnxFile = qwen3 ? "onnx/model_q4f16.onnx" : "onnx/model_quantized.onnx";
+    const expectedSize = qwen3 ? 569789750 : 512096557;
     const requiredFiles = [
       "config.json",
       "tokenizer.json",
@@ -79,7 +93,7 @@ async function loadModel() {
     const missing = requiredFiles.filter((path) => !folder.get(path)?.size);
     if (missing.length || folder.get(onnxFile)?.size !== expectedSize) {
       throw new Error(
-        `Elegí la carpeta completa de ${qwen3 ? "Qwen3 0.6B q4" : "Qwen 2.5 0.5B q8"}, no la subcarpeta onnx. ` +
+        `Elegí la carpeta completa de ${qwen3 ? "Qwen3 0.6B q4f16" : "Qwen 2.5 0.5B q8"}, no la subcarpeta onnx. ` +
           (missing.length
             ? "Faltan: " + missing.join(", ")
             : "El archivo ONNX no tiene el tamaño esperado."),
