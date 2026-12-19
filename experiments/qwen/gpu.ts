@@ -162,7 +162,7 @@ run.onclick = async () => {
     status.textContent = timing + " · Generando…";
     const start = performance.now();
     const out = await generate(messages(), {
-      max_new_tokens: 90,
+      max_new_tokens: 150,
       do_sample: false,
       repetition_penalty: 1.05,
     });
