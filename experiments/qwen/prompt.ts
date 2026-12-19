@@ -1,3 +1,4 @@
+import type { ReadingContext } from "../../src/astrology/context";
 import type { Sign } from "../../src/astrology/types";
 
 export function buildMessages(
@@ -72,6 +73,75 @@ export function rewriteMessages(
     {
       role: "user",
       content: `CONTEXT: Luna en Tauro: necesita seguridad emocional, encuentra calma en las rutinas, el contacto físico y la naturaleza. Necesita tiempo para procesar sus emociones.\nQUESTION: ${question}${noThink ? "\n/no_think" : ""}`,
+    },
+  ];
+}
+
+function describeFunction(point: ReadingContext["references"]["points"][number]) {
+  return "psychologicalFunction" in point
+    ? point.psychologicalFunction
+    : "Vocación, aspiraciones profesionales e imagen pública";
+}
+
+// Presentamos solo las posiciones relevantes, sin repetir todo el catálogo.
+export function formatReadingContext(context: ReadingContext): string {
+  const lines = [`Tema: ${context.topic.name}.`];
+
+  if (!context.natal) {
+    lines.push("No hay carta natal. Las siguientes son referencias simbólicas generales:");
+    for (const point of context.references.points) {
+      lines.push(`${point.name}: ${describeFunction(point)}.`);
+    }
+    for (const sign of context.references.signs) {
+      lines.push(`${sign.name}: ${sign.keywords.join(", ")}. ${sign.expression}.`);
+    }
+    for (const house of context.references.houses) {
+      lines.push(`Casa ${house.id}: ${house.focus}. ${house.lifeArea}.`);
+    }
+    return lines.join("\n");
+  }
+
+  lines.push("Posiciones relevantes de la carta natal:");
+  if (!context.natal.timeKnown) {
+    lines.push("Hora de nacimiento desconocida; no hay casas ni ángulos confirmados.");
+  }
+  if (!context.natal.placements.length) {
+    lines.push("No hay posiciones personales confirmadas para este tema.");
+  }
+
+  for (const placement of context.natal.placements) {
+    const { point, sign, house } = placement;
+    lines.push(
+      `- ${point.name} en ${sign.name}${house ? ` (casa ${house.id})` : ""}: ${describeFunction(point)}. ${sign.name} se asocia con ${sign.keywords.join(", ")}. ${sign.expression}.`,
+    );
+    if (house) lines.push(`  Casa ${house.id}: ${house.lifeArea}.`);
+    if (placement.reading) lines.push(`  Lectura del Ascendente: ${placement.reading}.`);
+    if (placement.conjunctMidheaven) lines.push("  Conjunción confirmada con el Medio Cielo.");
+    // Ejemplos ya probados; se ampliarán en el catálogo en otra etapa.
+    if (point.id === "midheaven" && sign.id === "leo") {
+      lines.push(
+        "  Ejemplos posibles: actuación, artes, diseño, comunicación creativa o liderazgo de proyectos. Dar un sello propio a un proyecto o presentar tus ideas.",
+      );
+    }
+  }
+
+  return lines.join("\n");
+}
+
+export function buildReadingMessages(
+  question: string,
+  context: ReadingContext,
+  noThink = false,
+) {
+  return [
+    {
+      role: "system",
+      content:
+        "Eres una astróloga cercana. Usas la astrología como metáfora para explorar preguntas personales. Responde en español, directamente a la persona, en tres o cuatro frases breves. Relaciona las posiciones pertinentes con la pregunta y ofrece un ejemplo concreto de cómo podrían manifestarse. Utiliza únicamente los datos proporcionados. Si faltan datos, acláralo.",
+    },
+    {
+      role: "user",
+      content: `CONTEXT:\n${formatReadingContext(context)}\nQUESTION: ${question}${noThink ? "\n/no_think" : ""}`,
     },
   ];
 }
