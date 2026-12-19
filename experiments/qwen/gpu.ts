@@ -15,7 +15,12 @@ let supportsFP16 = false;
 const isQwen3 = () => source.value.startsWith("qwen3-");
 const isLocal = () =>
   source.value === "q8" || source.value === "qwen3-local-q4f16";
-const messages = () => rewriteMessages(question.value, isQwen3());
+const messages = () =>
+  rewriteMessages(
+    question.value,
+    isQwen3(),
+    question.selectedOptions[0]?.dataset.context === "career" ? "career" : "moon",
+  );
 
 function preview() {
   element("preview").textContent = messages()
