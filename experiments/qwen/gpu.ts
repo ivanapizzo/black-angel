@@ -163,10 +163,12 @@ run.onclick = async () => {
     });
     const first = Array.isArray(out[0]) ? out[0][0] : out[0];
     const reply = first.generated_text;
-    result.textContent =
-      typeof reply === "string"
-        ? reply
-        : (reply.at(-1)?.content ?? "Sin respuesta");
+    const answer =
+      typeof reply === "string" ? reply : (reply.at(-1)?.content ?? "");
+    const cleanAnswer = isQwen3()
+      ? answer.replace(/<think>[\s\S]*?(?:<\/think>|$)/g, "").trim()
+      : answer.trim();
+    result.textContent = cleanAnswer || "El modelo no completó la respuesta.";
     status.textContent = timing + " · Generación " + seconds(start);
   } catch (error) {
     status.textContent = "No se completó la prueba.";
