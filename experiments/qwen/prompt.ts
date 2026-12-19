@@ -138,6 +138,17 @@ export function buildReadingMessages(
   context: ReadingContext,
   noThink = false,
 ) {
+  // Prueba controlada: aislar la lectura específica del Ascendente.
+  const ascendant = context.natal?.placements.find(
+    placement => placement.point.id === "ascendant",
+  );
+  const readingContext =
+    context.topic.id === "identity" &&
+    question === "¿Qué primera impresión podría dar al conocer gente nueva?" &&
+    ascendant?.reading
+      ? `Posición natal (energía principal): Ascendente en ${ascendant.sign.name}.\nInterpretación del Ascendente en ${ascendant.sign.name}:\n${ascendant.reading}`
+      : formatReadingContext(context);
+
   return [
     {
       role: "system",
@@ -146,7 +157,7 @@ export function buildReadingMessages(
     },
     {
       role: "user",
-      content: `CONTEXT:\n${formatReadingContext(context)}\nQUESTION: ${question}${noThink ? "\n/no_think" : ""}`,
+      content: `CONTEXT:\n${readingContext}\nQUESTION: ${question}${noThink ? "\n/no_think" : ""}`,
     },
   ];
 }
