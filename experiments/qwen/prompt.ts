@@ -77,7 +77,7 @@ export function rewriteMessages(
   ];
 }
 
-function describeFunction(point: ReadingContext["references"]["points"][number]) {
+function describeFunction(point: NonNullable<ReadingContext["natal"]>["placements"][number]["point"]) {
   return "psychologicalFunction" in point
     ? point.psychologicalFunction
     : "Vocación, aspiraciones profesionales e imagen pública";
@@ -90,13 +90,13 @@ export function formatReadingContext(context: ReadingContext): string {
   if (!context.natal) {
     lines.push("No hay carta natal. Las siguientes son referencias simbólicas generales:");
     for (const point of context.references.points) {
-      lines.push(`${point.name}: ${describeFunction(point)}.`);
+      lines.push(`${point.priority === "primary" ? "Energía principal" : "Energía complementaria"} — ${point.name}: ${describeFunction(point)}.`);
     }
     for (const sign of context.references.signs) {
       lines.push(`${sign.name}: ${sign.keywords.join(", ")}. ${sign.expression}.`);
     }
     for (const house of context.references.houses) {
-      lines.push(`Casa ${house.id}: ${house.focus}. ${house.lifeArea}.`);
+      lines.push(`Casa ${house.id} (${house.priority === "primary" ? "principal" : "complementaria"}): ${house.focus}. ${house.lifeArea}.`);
     }
     return lines.join("\n");
   }
@@ -113,7 +113,7 @@ export function formatReadingContext(context: ReadingContext): string {
     const { point, sign, house } = placement;
     lines.push(
       "",
-      `Posición natal: ${point.name} en ${sign.name}${house ? ` (casa ${house.id})` : ""}.`,
+      `Posición natal (${placement.priority === "primary" ? "energía principal" : "energía complementaria"}): ${point.name} en ${sign.name}${house ? ` (casa ${house.id})` : ""}.`,
       `Función general de ${point.name}: ${describeFunction(point)}.`,
       `Características generales de ${sign.name}: ${sign.keywords.join(", ")}. ${sign.expression}.`,
     );
@@ -142,7 +142,7 @@ export function buildReadingMessages(
     {
       role: "system",
       content:
-        "Eres una astróloga cercana. Usas la astrología como metáfora para explorar preguntas personales. Responde en español, directamente a la persona, en tres o cuatro frases breves. Relaciona las posiciones pertinentes con la pregunta y ofrece un ejemplo concreto de cómo podrían manifestarse. Utiliza únicamente los datos proporcionados. Si faltan datos, acláralo.",
+        "Eres una astróloga cercana. Usas la astrología como metáfora para explorar preguntas personales. Responde en español, directamente a la persona, en tres o cuatro frases breves. Prioriza las energías principales que respondan a la pregunta. Usa las complementarias solo si aportan algo pertinente. Si no hay energías principales confirmadas, apóyate en las complementarias disponibles. Ofrece un ejemplo concreto. Utiliza únicamente los datos proporcionados. Si faltan datos, acláralo.",
     },
     {
       role: "user",

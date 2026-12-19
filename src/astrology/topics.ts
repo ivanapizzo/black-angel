@@ -9,8 +9,10 @@ import type {
 type Topic = {
   name: string;
   questions: string[];
-  points: ChartPointId[];
-  houses: Partial<Record<HouseId, string>>;
+  primaryPoints: ChartPointId[];
+  complementaryPoints?: ChartPointId[];
+  primaryHouses: Partial<Record<HouseId, string>>;
+  complementaryHouses?: Partial<Record<HouseId, string>>;
   symbolicSigns: SignId[];
 };
 
@@ -19,29 +21,32 @@ export const topics = {
   relationships: {
     name: "Amor y vínculos",
     questions: ["¿Cómo demuestro afecto?", "¿Qué busco en una pareja?"],
-    points: ["venus", "mars", "moon"],
-    houses: { 7: "Pareja y acuerdos", 5: "Romance y enamoramiento" },
+    primaryPoints: ["venus", "moon"],
+    complementaryPoints: ["ascendant", "mars"],
+    primaryHouses: { 7: "Pareja y acuerdos", 5: "Romance y enamoramiento" },
     symbolicSigns: ["libra"],
   },
   sexuality: {
     name: "Sexualidad y deseo",
     questions: ["¿Qué despierta mi deseo?", "¿Cómo vivo la intimidad?"],
-    points: ["mars", "venus", "pluto"],
-    houses: { 8: "Intimidad, confianza y vulnerabilidad" },
+    primaryPoints: ["mars", "venus"],
+    complementaryPoints: ["ascendant"],
+    primaryHouses: { 8: "Intimidad, confianza y vulnerabilidad" },
     symbolicSigns: ["scorpio"],
   },
   identity: {
     name: "Personalidad e identidad",
     questions: ["¿Cómo me ven los demás?", "¿Qué rasgos me identifican?"],
-    points: ["sun", "ascendant"],
-    houses: { 1: "Presencia y forma de presentarse ante el mundo" },
+    primaryPoints: ["ascendant"],
+    complementaryPoints: ["sun"],
+    primaryHouses: { 1: "Presencia y forma de presentarse ante el mundo" },
     symbolicSigns: [],
   },
   emotions: {
     name: "Emociones",
     questions: ["¿Qué me da seguridad?", "¿Qué emociones me cuesta reconocer?"],
-    points: ["moon"],
-    houses: {
+    primaryPoints: ["moon"],
+    primaryHouses: {
       4: "Refugio y pertenencia",
       8: "profundidad e intimidad, luz y sombra, sexo",
       12: "Vida interior y emociones inconscientes",
@@ -51,8 +56,8 @@ export const topics = {
   communication: {
     name: "Comunicación",
     questions: ["¿Cómo expreso mis ideas?", "¿Cómo escucho a los demás?"],
-    points: ["mercury"],
-    houses: { 3: "Comunicación cotidiana y aprendizaje" },
+    primaryPoints: ["mercury"],
+    primaryHouses: { 3: "Comunicación cotidiana y aprendizaje" },
     symbolicSigns: ["gemini", "virgo"],
   },
   career: {
@@ -61,12 +66,13 @@ export const topics = {
       "¿Qué me motiva profesionalmente?",
       "¿Qué rutina laboral me favorece?",
     ],
-    points: ["midheaven", "sun", "ascendant", "saturn"],
-    houses: {
+    primaryPoints: ["midheaven"],
+    complementaryPoints: ["sun"],
+    primaryHouses: {
       10: "Vocación y trayectoria profesional",
       6: "Trabajo cotidiano y hábitos",
-      1: "Personalidad",
     },
+    complementaryHouses: { 1: "Personalidad" },
     symbolicSigns: [],
   },
   family: {
@@ -75,53 +81,90 @@ export const topics = {
       "¿Qué aprendí sobre el cuidado en casa?",
       "¿Qué espera mi familia de mí?",
     ],
-    points: ["moon", "saturn"],
-    houses: {
+    primaryPoints: ["moon", "saturn"],
+    primaryHouses: {
       4: "Raíces, hogar y experiencias de cuidado",
-      10: "Figuras de autoridad y expectativas familiares",
     },
+    complementaryHouses: { 10: "Figuras de autoridad y expectativas familiares" },
     symbolicSigns: ["cancer", "taurus"],
   },
 } satisfies Record<string, Topic>;
 
 export type TopicId = keyof typeof topics;
 
-// En identidad, el signo asociado depende del ascendente real de la persona.
+export type PlacementPriority = "primary" | "complementary";
+
+export function getHouses(topicId: TopicId, chart: BirthChart | null) {
+  const topic: Topic = topics[topicId];
+  const primaryHouses = topic.primaryHouses;
+  const complementaryHouses = { ...topic.complementaryHouses };
+
+  // En carrera también puede aportar información la casa real del Sol.
+  if (topicId === "career" && chart?.timeKnown) {
+    const sunHouse = chart.planets.sun.house;
+    if (!primaryHouses[sunHouse] && !complementaryHouses[sunHouse]) {
+      complementaryHouses[sunHouse] = "Casa natal del Sol";
+    }
+  }
+
+  return { primaryHouses, complementaryHouses };
+}
+
+// Los signos simbólicos no sustituyen posiciones reales de la carta.
 export function getSigns(topicId: TopicId, chart: BirthChart | null): SignId[] {
   if (topicId === "identity" && chart?.timeKnown) return [chart.ascendant];
-  return topics[topicId].symbolicSigns;
+  const symbolicSigns: SignId[] = [...topics[topicId].symbolicSigns];
+  if (topicId === "relationships" && getPlacements(topicId, chart).some(p => p.sign === "scorpio")) {
+    symbolicSigns.push("scorpio");
+  }
+  return symbolicSigns;
 }
+
 export function getPlacements(topicId: TopicId, chart: BirthChart | null) {
   if (!chart) return [];
 
   const topic: Topic = topics[topicId];
-  const placements: { point: ChartPointId; sign: SignId; house?: HouseId }[] =
-    [];
+  const { primaryHouses, complementaryHouses } = getHouses(topicId, chart);
+  const placements: {
+    point: ChartPointId;
+    sign: SignId;
+    house?: HouseId;
+    priority: PlacementPriority;
+  }[] = [];
 
-  for (const point of topic.points) {
+  function add(point: ChartPointId, priority: PlacementPriority) {
+    if (!chart || placements.some(p => p.point === point)) return;
+
     if (point === "ascendant" || point === "midheaven") {
       const sign = chart[point];
-      if (chart.timeKnown && sign) placements.push({ point, sign });
+      if (chart.timeKnown && sign) placements.push({ point, sign, priority });
     } else {
       const position = chart.planets[point];
-      if (position) placements.push({ point, ...position });
+      if (position) placements.push({ point, ...position, priority });
     }
   }
 
-  // También importa qué planetas ocupan las casas del tema.
-  if (chart.timeKnown) {
+  function addHouseOccupants(houses: Partial<Record<HouseId, string>>, priority: PlacementPriority) {
+    if (!chart?.timeKnown) return;
+
     for (const [id, position] of Object.entries(chart.planets)) {
       const point = id as PlanetId;
-      if (topic.points.includes(point)) continue;
       if (topicId === "emotions" && point === "neptune") continue;
-
       const onMidheaven =
-        topicId === "career" && chart.midheavenConjunctions?.includes(point);
-      if (topic.houses[position.house] || onMidheaven) {
-        placements.push({ point, ...position });
-      }
+        priority === "primary" &&
+        topicId === "career" &&
+        chart.midheavenConjunctions?.includes(point);
+
+      if (houses[position.house] || onMidheaven) add(point, priority);
     }
   }
+
+  // Si una posición pertenece a ambos grupos, prevalece la prioridad principal.
+  for (const point of topic.primaryPoints) add(point, "primary");
+  addHouseOccupants(primaryHouses, "primary");
+
+  for (const point of topic.complementaryPoints ?? []) add(point, "complementary");
+  addHouseOccupants(complementaryHouses, "complementary");
 
   return placements;
 }

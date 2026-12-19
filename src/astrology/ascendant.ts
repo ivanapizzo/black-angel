@@ -77,6 +77,7 @@ export const ascendantBySign = {
   ].join("\n"),
 
   scorpio: [
+    "Tu presencia puede resultar magnética y llamativa, incluso cuando permaneces en silencio. Los demás pueden percibir cierta intensidad en ti y, a medida que te conocen, descubrir tu profundidad y tu capacidad de observación",
     "Cuando conoces a alguien, quizá prestes tanta atención a sus silencios como a lo que cuenta",
     "Quizás también analices cada movimiento de su cuerpo y de su cara para saber qué es lo que está pensando. Eres muy detallista y te encanta saber qué es lo que experimentan otras personas",
     "Puedes hacer una pregunta muy personal y, al mismo tiempo, elegir con cuidado cuánto revelar de ti",
