@@ -11,17 +11,19 @@ const result = element("result");
 
 let available = false;
 
+const isQwen3 = () => source.value.startsWith("qwen3-");
+const isLocal = () =>
+  source.value === "q8" || source.value === "qwen3-local-q4";
+const messages = () => rewriteMessages(question.value, isQwen3());
+
 function preview() {
-  element("preview").textContent = rewriteMessages(
-    question.value,
-    source.value === "qwen3-q4",
-  )
+  element("preview").textContent = messages()
     .map((m) => m.role + "\n" + m.content)
     .join("\n\n");
 }
 
 function update() {
-  const local = source.value === "q8";
+  const local = isLocal();
   element("local").hidden = !local;
   run.disabled = !available || (local && !files.files?.length);
   run.textContent = local ? "Probar en WebGPU" : "Cargar q4 y probar en WebGPU";
@@ -44,14 +46,18 @@ async function checkGPU() {
 
 async function loadModel() {
   const { env, pipeline } = await import("@huggingface/transformers");
-  const local = source.value === "q8";
-  const model =
-    source.value === "qwen3-q4"
-      ? "onnx-community/Qwen3-0.6B-ONNX"
-      : "onnx-community/Qwen2.5-0.5B-Instruct";
+  const local = isLocal();
+  const qwen3 = isQwen3();
+  const dtype = source.value === "q8" ? "q8" : "q4";
+  const model = qwen3
+    ? "onnx-community/Qwen3-0.6B-ONNX"
+    : "onnx-community/Qwen2.5-0.5B-Instruct";
 
-  console.log("Modelo seleccionado:", model);
-  env.allowLocalModels = false;
+  console.log(
+    "Modelo seleccionado:", model, dtype, local ? "local" : "Hugging Face",
+  );
+  env.allowLocalModels = local;
+  env.allowRemoteModels = !local;
   env.useBrowserCache = !local;
   env.useCustomCache = local;
   if (local) {
@@ -60,24 +66,43 @@ async function loadModel() {
         (f) => [f.webkitRelativePath.split("/").slice(1).join("/"), f] as const,
       ),
     );
-    if (folder.get("onnx/model_quantized.onnx")?.size !== 512096557) {
+    const onnxFile = qwen3 ? "onnx/model_q4.onnx" : "onnx/model_quantized.onnx";
+    const expectedSize = qwen3 ? 919096585 : 512096557;
+    const requiredFiles = [
+      "config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      onnxFile,
+    ];
+    if (qwen3) requiredFiles.push("generation_config.json");
+
+    const missing = requiredFiles.filter((path) => !folder.get(path)?.size);
+    if (missing.length || folder.get(onnxFile)?.size !== expectedSize) {
       throw new Error(
-        "Elegí la carpeta completa de Qwen 0.5B q8, no la subcarpeta onnx.",
+        `Elegí la carpeta completa de ${qwen3 ? "Qwen3 0.6B q4" : "Qwen 2.5 0.5B q8"}, no la subcarpeta onnx. ` +
+          (missing.length
+            ? "Faltan: " + missing.join(", ")
+            : "El archivo ONNX no tiene el tamaño esperado."),
       );
     }
-    // Solo se exponen los archivos del modelo. Los opcionales ausentes devuelven 404.
+    // El caché local entrega archivos de la carpeta elegida, sin descargar el modelo.
     env.customCache = {
-      match(key: string) {
-        const path = key.split(model + "/").at(-1)!;
+      async match(key: string) {
+        const path = key
+          .split(model + "/")
+          .at(-1)!
+          .replace(/^resolve\/[^/]+\//, "");
         const file = folder.get(path);
         return file
           ? new Response(file, {
               headers: { "Content-Length": String(file.size) },
             })
-          : new Response(null, { status: 404 });
+          : undefined;
       },
-      put() {},
+      async put() {},
     };
+  } else {
+    env.customCache = null;
   }
   if (env.backends.onnx.wasm) {
     env.backends.onnx.wasm.wasmPaths =
@@ -85,7 +110,8 @@ async function loadModel() {
   }
   return pipeline("text-generation", model, {
     device: "webgpu",
-    dtype: local ? "q8" : "q4",
+    dtype,
+    local_files_only: local,
     progress_callback(event) {
       if (event.status === "progress") {
         status.textContent =
@@ -116,7 +142,7 @@ run.onclick = async () => {
     }
     status.textContent = timing + " · Generando…";
     const start = performance.now();
-    const out = await generate(rewriteMessages(question.value), {
+    const out = await generate(messages(), {
       max_new_tokens: 90,
       do_sample: false,
       repetition_penalty: 1.05,
