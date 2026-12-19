@@ -34,11 +34,11 @@ export function rewriteMessages(
       {
         role: "system",
         content:
-          "Eres una astróloga cercana. Usas la astrología como metáfora para explorar la vocación y la vida profesional. Responde en español, en un párrafo de dos frases breves. Utiliza únicamente las asociaciones proporcionadas.",
+          "Eres una astróloga cercana. Usas la astrología como metáfora para explorar la vocación y la vida profesional. Responde en español, en un párrafo de tres o cuatro frases breves. Explica cómo pueden manifestarse estas cualidades en situaciones concretas. Utiliza únicamente las asociaciones proporcionadas.",
       },
       {
         role: "user",
-        content: `CONTEXT: Medio Cielo en Leo. El Medio Cielo simboliza la vocación, las aspiraciones profesionales y la imagen pública. Leo se asocia con creatividad, expresión personal, liderazgo y reconocimiento. El Medio Cielo en Leo puede expresar la motivación de dar un sello propio a lo que haces, compartir tus talentos y contribuir con ideas creativas.\nQUESTION: ${question}${noThink ? "\n/no_think" : ""}`,
+        content: `CONTEXT: Medio Cielo en Leo. El Medio Cielo simboliza la vocación, las aspiraciones profesionales y la imagen pública. Leo se asocia con creatividad, expresión personal, liderazgo y reconocimiento. El Medio Cielo en Leo puede expresar la motivación de dar un sello propio a lo que haces, compartir tus talentos y contribuir con ideas creativas. Estas cualidades pueden expresarse en actividades como la actuación, las artes, el diseño, la comunicación creativa o el liderazgo de proyectos. Por ejemplo, al proponer una idea original, dar un sello personal a un proyecto o presentar tu trabajo a otras personas.\nQUESTION: ${question}${noThink ? "\n/no_think" : ""}`,
       },
     ];
   }
