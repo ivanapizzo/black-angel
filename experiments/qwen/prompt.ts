@@ -112,10 +112,15 @@ export function formatReadingContext(context: ReadingContext): string {
   for (const placement of context.natal.placements) {
     const { point, sign, house } = placement;
     lines.push(
-      `- ${point.name} en ${sign.name}${house ? ` (casa ${house.id})` : ""}: ${describeFunction(point)}. ${sign.name} se asocia con ${sign.keywords.join(", ")}. ${sign.expression}.`,
+      "",
+      `Posición natal: ${point.name} en ${sign.name}${house ? ` (casa ${house.id})` : ""}.`,
+      `Función general de ${point.name}: ${describeFunction(point)}.`,
+      `Características generales de ${sign.name}: ${sign.keywords.join(", ")}. ${sign.expression}.`,
     );
-    if (house) lines.push(`  Casa ${house.id}: ${house.lifeArea}.`);
-    if (placement.reading) lines.push(`  Lectura del Ascendente: ${placement.reading}.`);
+    if (house) lines.push(`Significado general de la casa ${house.id}: ${house.lifeArea}.`);
+    if (placement.reading) {
+      lines.push(`Interpretación de ${point.name} en ${sign.name}:\n${placement.reading}.`);
+    }
     if (placement.conjunctMidheaven) lines.push("  Conjunción confirmada con el Medio Cielo.");
     // Ejemplos ya probados; se ampliarán en el catálogo en otra etapa.
     if (point.id === "midheaven" && sign.id === "leo") {
